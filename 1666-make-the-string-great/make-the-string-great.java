@@ -1,3 +1,11 @@
+/*
+ * Make The String Great
+ * Pattern : Stack
+ * Approach: Use a StringBuilder as a stack and pop when the top is the same
+ *           letter in the other case.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 class Solution {
     public String makeGood(String s) {
         StringBuilder sb = new StringBuilder();  // used as a stack

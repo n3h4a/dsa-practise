@@ -1,3 +1,11 @@
+/*
+ * Sum of Left Leaves
+ * Pattern : Tree DFS
+ * Approach: Add a left child's value when it is a leaf; otherwise recurse into
+ *           both subtrees.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

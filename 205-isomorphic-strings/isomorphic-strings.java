@@ -1,3 +1,11 @@
+/*
+ * Isomorphic Strings
+ * Pattern : Hashing
+ * Approach: Keep two character maps, s -> t and t -> s; every pair must agree
+ *           with both, so the mapping stays one-to-one.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 class Solution {
     public boolean isIsomorphic(String s, String t) {
         int[] sToT = new int[256], tToS = new int[256];  // stored as char + 1, 0 = unmapped

@@ -1,3 +1,11 @@
+/*
+ * Remove Linked List Elements
+ * Pattern : Linked List
+ * Approach: Walk from a dummy head and unlink every next node whose value
+ *           matches.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

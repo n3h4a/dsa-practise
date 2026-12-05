@@ -1,3 +1,11 @@
+/*
+ * Simplify Path
+ * Pattern : Stack
+ * Approach: Split on '/', ignore empty parts and '.', pop on '..', push names,
+ *           then join the stack.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 class Solution {
     public String simplifyPath(String path) {
         Deque<String> stack = new ArrayDeque<>();

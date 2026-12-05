@@ -1,3 +1,11 @@
+/*
+ * Merge Two Binary Trees
+ * Pattern : Tree DFS
+ * Approach: Recursively add overlapping node values into the first tree and
+ *           reuse whichever subtree exists when the other is null.
+ * Time    : O(min(m, n))
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

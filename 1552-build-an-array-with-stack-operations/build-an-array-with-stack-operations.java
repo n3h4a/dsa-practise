@@ -1,3 +1,11 @@
+/*
+ * Build an Array With Stack Operations
+ * Pattern : Stack (simulation)
+ * Approach: Walk 1..n; for each number not in target emit Push then Pop, and
+ *           for each target number emit Push.
+ * Time    : O(n)
+ * Space   : O(1) extra
+ */
 class Solution {
     public List<String> buildArray(int[] target, int n) {
         List<String> ops = new ArrayList<>();

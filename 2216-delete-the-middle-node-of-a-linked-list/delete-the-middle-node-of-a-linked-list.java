@@ -1,3 +1,11 @@
+/*
+ * Delete the Middle Node of a Linked List
+ * Pattern : Linked List + Fast & Slow Pointers
+ * Approach: Start fast two steps ahead so slow stops just before the middle,
+ *           then unlink the middle.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

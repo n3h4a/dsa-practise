@@ -1,3 +1,10 @@
+/*
+ * Convert Binary Number in a Linked List to Integer
+ * Pattern : Linked List
+ * Approach: Walk the list and build the number as num = num * 2 + bit.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

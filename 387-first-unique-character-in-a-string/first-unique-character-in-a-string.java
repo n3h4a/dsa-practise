@@ -1,3 +1,11 @@
+/*
+ * First Unique Character in a String
+ * Pattern : Counting
+ * Approach: Count each letter, then return the first index whose letter
+ *           appears once.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 class Solution {
     public int firstUniqChar(String s) {
         int[] count = new int[26];

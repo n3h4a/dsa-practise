@@ -1,3 +1,11 @@
+/*
+ * Generate Parentheses
+ * Pattern : Backtracking
+ * Approach: Build the string character by character: add '(' while fewer than
+ *           n are open, add ')' while it would not exceed the open count.
+ * Time    : O(4^n / sqrt(n))
+ * Space   : O(n)
+ */
 class Solution {
     private List<String> res;
 

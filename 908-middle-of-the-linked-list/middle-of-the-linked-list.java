@@ -1,3 +1,11 @@
+/*
+ * Middle of the Linked List
+ * Pattern : Fast & Slow Pointers
+ * Approach: Fast moves two steps for each step of slow; when fast reaches the
+ *           end, slow is at the middle (the second middle for even lengths).
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

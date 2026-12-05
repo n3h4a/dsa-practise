@@ -1,3 +1,11 @@
+/*
+ * Remove Duplicates from Sorted List II
+ * Pattern : Linked List
+ * Approach: From a dummy head, when the next node starts a run of duplicates
+ *           skip the whole run; otherwise advance.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

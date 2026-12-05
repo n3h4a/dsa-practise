@@ -1,3 +1,12 @@
+/*
+ * Implement Queue using Stacks
+ * Pattern : Design (Stack)
+ * Approach: Push onto an input stack; when the output stack is empty, move
+ *           everything over, which reverses the order. Each element moves
+ *           once.
+ * Time    : amortized O(1)
+ * Space   : O(n)
+ */
 class MyQueue {
     private final Deque<Integer> in = new ArrayDeque<>(), out = new ArrayDeque<>();
 

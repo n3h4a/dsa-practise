@@ -1,3 +1,11 @@
+/*
+ * Min Cost to Connect All Points
+ * Pattern : Minimum Spanning Tree (Prim)
+ * Approach: Dense-graph Prim's algorithm: repeatedly add the closest point not
+ *           yet in the tree and relax every other point's Manhattan distance.
+ * Time    : O(n^2)
+ * Space   : O(n)
+ */
 class Solution {
     public int minCostConnectPoints(int[][] points) {
         int n = points.length, total = 0;

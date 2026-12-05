@@ -1,3 +1,11 @@
+/*
+ * Backspace String Compare
+ * Pattern : Stack
+ * Approach: Build each final string with a StringBuilder used as a stack,
+ *           popping on '#', then compare.
+ * Time    : O(m + n)
+ * Space   : O(m + n)
+ */
 class Solution {
     public boolean backspaceCompare(String s, String t) {
         return build(s).equals(build(t));

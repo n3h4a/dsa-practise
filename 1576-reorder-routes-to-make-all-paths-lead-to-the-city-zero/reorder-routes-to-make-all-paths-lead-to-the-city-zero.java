@@ -1,3 +1,12 @@
+/*
+ * Reorder Routes to Make All Paths Lead to the City Zero
+ * Pattern : Graph BFS
+ * Approach: Store each road in both directions, marking the original
+ *           direction. BFS from city 0 and count every edge that points away
+ *           from 0, since it has to be reversed.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 class Solution {
     public int minReorder(int n, int[][] connections) {
         // store each road both ways; +v means the original road points away from u (needs flipping)

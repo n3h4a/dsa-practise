@@ -1,3 +1,12 @@
+/*
+ * Find Mode in Binary Search Tree
+ * Pattern : Binary Search Tree
+ * Approach: Iterative inorder traversal visits values in sorted order, so
+ *           equal values are consecutive; count runs and keep the values with
+ *           the longest run.
+ * Time    : O(n)
+ * Space   : O(h) extra
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

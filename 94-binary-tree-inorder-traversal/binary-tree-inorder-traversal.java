@@ -1,3 +1,11 @@
+/*
+ * Binary Tree Inorder Traversal
+ * Pattern : Tree DFS (iterative)
+ * Approach: Push left children onto a stack, pop to visit, then move to the
+ *           right child.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

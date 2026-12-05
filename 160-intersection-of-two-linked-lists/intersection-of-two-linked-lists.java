@@ -1,3 +1,12 @@
+/*
+ * Intersection of Two Linked Lists
+ * Pattern : Linked List + Two Pointers
+ * Approach: Each pointer walks its own list and then the other; both cover the
+ *           same total length, so they meet at the intersection or both reach
+ *           null.
+ * Time    : O(m + n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

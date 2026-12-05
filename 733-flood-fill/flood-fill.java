@@ -1,3 +1,12 @@
+/*
+ * Flood Fill
+ * Pattern : Graph BFS
+ * Approach: BFS from the start pixel, recolouring 4-connected pixels with the
+ *           original colour. Return early if the colour is unchanged, which
+ *           also prevents an infinite loop.
+ * Time    : O(m*n)
+ * Space   : O(m*n)
+ */
 class Solution {
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
         int old = image[sr][sc];

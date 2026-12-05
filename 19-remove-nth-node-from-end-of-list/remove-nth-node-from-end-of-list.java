@@ -1,3 +1,12 @@
+/*
+ * Remove Nth Node From End of List
+ * Pattern : Linked List + Two Pointers
+ * Approach: Move a fast pointer n nodes ahead, then advance both until fast
+ *           reaches the end; slow is just before the node to remove. A dummy
+ *           head handles removing the first node.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

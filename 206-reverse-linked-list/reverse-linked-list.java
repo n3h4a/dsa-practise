@@ -1,3 +1,11 @@
+/*
+ * Reverse Linked List
+ * Pattern : Linked List
+ * Approach: Iteratively point each node back at its predecessor, keeping prev,
+ *           current and next.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

@@ -1,3 +1,12 @@
+/*
+ * Serialize and Deserialize Binary Tree
+ * Pattern : Tree BFS
+ * Approach: Serialize level by level, writing '#' for null children.
+ *           Deserialize by reading values in the same order and attaching two
+ *           children to each queued node.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

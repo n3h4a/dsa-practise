@@ -1,3 +1,13 @@
+/*
+ * Construct Binary Tree from Inorder and Postorder Traversal
+ * Pattern : Tree DFS
+ * Approach: The last postorder value is the root; its inorder index splits the
+ *           left and right subtrees. Reading postorder backwards gives root,
+ *           right, left, so build the right subtree first. A map gives O(1)
+ *           index lookups.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

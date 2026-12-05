@@ -1,3 +1,12 @@
+/*
+ * Diameter of Binary Tree
+ * Pattern : Tree BFS (bottom-up)
+ * Approach: Collect nodes in BFS order and process them in reverse, so
+ *           children come before parents without recursion. Each node's
+ *           longest path through it is left depth + right depth.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

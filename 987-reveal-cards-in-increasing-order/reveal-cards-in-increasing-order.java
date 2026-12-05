@@ -1,3 +1,12 @@
+/*
+ * Reveal Cards In Increasing Order
+ * Pattern : Queue simulation (Sorting)
+ * Approach: Sort the deck and simulate the reveal on a queue of positions:
+ *           each card fills the front position, and the next position moves to
+ *           the back.
+ * Time    : O(n log n)
+ * Space   : O(n)
+ */
 class Solution {
     public int[] deckRevealedIncreasing(int[] deck) {
         int n = deck.length;

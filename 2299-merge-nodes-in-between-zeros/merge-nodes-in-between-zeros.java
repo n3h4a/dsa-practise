@@ -1,3 +1,11 @@
+/*
+ * Merge Nodes in Between Zeros
+ * Pattern : Linked List
+ * Approach: Sum values between zeros and append one node per segment to a new
+ *           list.
+ * Time    : O(n)
+ * Space   : O(1) extra
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

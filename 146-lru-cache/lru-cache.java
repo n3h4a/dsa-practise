@@ -1,3 +1,12 @@
+/*
+ * LRU Cache
+ * Pattern : Design (Hash Map + Doubly Linked List)
+ * Approach: A hash map finds nodes in O(1); a doubly linked list with
+ *           sentinels keeps recency order, so moving a node to the front and
+ *           evicting the tail are both O(1).
+ * Time    : O(1) per operation
+ * Space   : O(capacity)
+ */
 class LRUCache {
     private static class Node {
         int key, val;

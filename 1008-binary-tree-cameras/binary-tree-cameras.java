@@ -1,3 +1,12 @@
+/*
+ * Binary Tree Cameras
+ * Pattern : Tree DFS + Greedy
+ * Approach: Post-order DFS returns each node's state (not covered, has camera,
+ *           covered). A camera goes on a parent only when a child is
+ *           uncovered, which places cameras as high as possible.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

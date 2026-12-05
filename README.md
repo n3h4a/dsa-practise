@@ -62,6 +62,9 @@ Every solution:
 | 🔄 | **Cyclic sort** | [First Missing Positive](./41-first-missing-positive/first-missing-positive.java) (Hard) in O(n) time and O(1) space |
 | 🐢🐇 | **Floyd's cycle detection** | [Find the Duplicate Number](./287-find-the-duplicate-number/find-the-duplicate-number.java), which finds the duplicate without modifying the array |
 | 🧠 | **DP + memoisation** | [Maximum Score of Non-overlapping Intervals](./3562-maximum-score-of-non-overlapping-intervals/maximum-score-of-non-overlapping-intervals.java) (Hard) |
+| 🕸️ | **Graphs** | BFS on grids ([Rotting Oranges](./1036-rotting-oranges/rotting-oranges.java), multi-source), topological sort ([Course Schedule](./207-course-schedule/course-schedule.java), [Eventual Safe States](./820-find-eventual-safe-states/find-eventual-safe-states.java)), union-find, Prim's MST and a Dijkstra variant for [Swim in Rising Water](./794-swim-in-rising-water/swim-in-rising-water.java) (Hard) |
+| 🏗️ | **Designing data structures** | [LRU Cache](./146-lru-cache/lru-cache.java) with a hash map and a doubly linked list, O(1) per operation |
+| 🌳 | **Hard tree and divide-and-conquer problems** | [Binary Tree Cameras](./1008-binary-tree-cameras/binary-tree-cameras.java) (greedy post-order DFS), [Serialize and Deserialize Binary Tree](./297-serialize-and-deserialize-binary-tree/serialize-and-deserialize-binary-tree.java), [Count of Range Sum](./327-count-of-range-sum/count-of-range-sum.java) (counting during merge sort) |
 | 📝 | **Iterating to the optimal answer** | [Majority Element](./169-majority-element/majority-element.java): O(n²) → HashMap → sort → Boyer-Moore O(1) space |
 
 > 📘 My notes on each technique, covering when to use it and the code template I start from, are in **[PATTERNS.md](./PATTERNS.md)**.
@@ -77,27 +80,32 @@ Every solution:
 
 | 🧩 Total | 🟢 Easy | 🟠 Medium | 🔴 Hard | 🗂️ Patterns |
 |:---:|:---:|:---:|:---:|:---:|
-| **191** | **111** | **67** | **13** | **13** |
+| **191** | **111** | **67** | **13** | **19** |
 
 </div>
 
 ```mermaid
 pie showData
     title Problems by pattern
-    "Uncategorized" : 101
-    "Binary Search" : 14
-    "Prefix Sum and Difference Array" : 14
-    "Hashing and Counting" : 11
-    "Matrix" : 11
-    "Math" : 11
-    "Two Pointers" : 10
-    "Arrays and Simulation" : 6
+    "Trees" : 21
+    "Two Pointers" : 16
+    "Prefix Sum and Difference Array" : 16
+    "Math" : 16
+    "Hashing and Counting" : 15
+    "Binary Search" : 15
+    "Linked Lists" : 15
+    "Stack" : 15
+    "Graphs" : 14
+    "Matrix" : 12
+    "Arrays and Simulation" : 10
+    "Dynamic Programming and Classic Algorithms" : 6
     "Cyclic Sort" : 5
-    "Dynamic Programming and Classic Algorithms" : 4
+    "Greedy and Intervals" : 4
+    "Heaps" : 3
+    "Design" : 3
+    "Strings and Sorting" : 3
     "Sliding Window" : 1
-    "Stack" : 1
-    "Trees" : 1
-    "Strings and Sorting" : 1
+    "Backtracking" : 1
 ```
 
 <a id="problems"></a>
@@ -107,7 +115,7 @@ pie showData
 > Click a pattern to expand it. Every row links to the problem on LeetCode and to my solution.
 
 <details>
-<summary><b>🧱 Arrays & Simulation</b> &nbsp;—&nbsp; 6 problems &nbsp;(🟢 6)</summary>
+<summary><b>🧱 Arrays & Simulation</b> &nbsp;—&nbsp; 10 problems &nbsp;(🟢 8 · 🟠 2)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
@@ -116,12 +124,16 @@ pie showData
 | 3 | [Count Items Matching a Rule](https://leetcode.com/problems/count-items-matching-a-rule) | 🟢 Easy | Array | `O(n)` | `O(1)` | [☕ Java](./1899-count-items-matching-a-rule/count-items-matching-a-rule.java) |
 | 4 | [Create Target Array in the Given Order](https://leetcode.com/problems/create-target-array-in-the-given-order) | 🟢 Easy | Array Simulation | `O(n^2)` | `O(n)` | [☕ Java](./1505-create-target-array-in-the-given-order/create-target-array-in-the-given-order.java) |
 | 5 | [Kids With the Greatest Number of Candies](https://leetcode.com/problems/kids-with-the-greatest-number-of-candies) | 🟢 Easy | Array | `O(n)` | `O(1)` | [☕ Java](./1528-kids-with-the-greatest-number-of-candies/kids-with-the-greatest-number-of-candies.java) |
-| 6 | [Shuffle the Array](https://leetcode.com/problems/shuffle-the-array) | 🟢 Easy | Array | `O(n)` | `O(n)` | [☕ Java](./1580-shuffle-the-array/shuffle-the-array.java) |
+| 6 | [Max Consecutive Ones](https://leetcode.com/problems/max-consecutive-ones) | 🟢 Easy | Array (single pass) | `O(n)` | `O(1)` | [☕ Java](./485-max-consecutive-ones/max-consecutive-ones.java) |
+| 7 | [Shuffle the Array](https://leetcode.com/problems/shuffle-the-array) | 🟢 Easy | Array | `O(n)` | `O(n)` | [☕ Java](./1580-shuffle-the-array/shuffle-the-array.java) |
+| 8 | [Third Maximum Number](https://leetcode.com/problems/third-maximum-number) | 🟢 Easy | Array (single pass) | `O(n)` | `O(1)` | [☕ Java](./414-third-maximum-number/third-maximum-number.java) |
+| 9 | [Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order) | 🟠 Medium | Queue simulation (Sorting) | `O(n log n)` | `O(n)` | [☕ Java](./987-reveal-cards-in-increasing-order/reveal-cards-in-increasing-order.java) |
+| 10 | [Rotate Array](https://leetcode.com/problems/rotate-array) | 🟠 Medium | Array (reversal) | `O(n)` | `O(1)` | [☕ Java](./189-rotate-array/rotate-array.java) |
 
 </details>
 
 <details>
-<summary><b>#️⃣ Hashing & Counting</b> &nbsp;—&nbsp; 11 problems &nbsp;(🟢 10 · 🟠 1)</summary>
+<summary><b>#️⃣ Hashing & Counting</b> &nbsp;—&nbsp; 15 problems &nbsp;(🟢 14 · 🟠 1)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
@@ -129,31 +141,41 @@ pie showData
 | 2 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate) | 🟢 Easy | Hashing | `O(n)` | `O(n)` | [☕ Java](./217-contains-duplicate/contains-duplicate.java) |
 | 3 | [Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii) | 🟢 Easy | Hashing | `O(n)` | `O(n)` | [☕ Java](./219-contains-duplicate-ii/contains-duplicate-ii.java) |
 | 4 | [Finding 3-Digit Even Numbers](https://leetcode.com/problems/finding-3-digit-even-numbers) | 🟢 Easy | Counting / Enumeration | `O(n + 450)` | `O(1)` | [☕ Java](./2215-finding-3-digit-even-numbers/finding-3-digit-even-numbers.java) |
-| 5 | [How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number) | 🟢 Easy | Counting / Prefix Sum | `O(n + 101)` | `O(101)` | [☕ Java](./1482-how-many-numbers-are-smaller-than-the-current-number/how-many-numbers-are-smaller-than-the-current-number.java) |
-| 6 | [Number of Good Pairs](https://leetcode.com/problems/number-of-good-pairs) | 🟢 Easy | Hashing / Counting | `O(n)` | `O(1)` | [☕ Java](./1635-number-of-good-pairs/number-of-good-pairs.java) |
-| 7 | [Special Array With X Elements Greater Than or Equal X](https://leetcode.com/problems/special-array-with-x-elements-greater-than-or-equal-x) | 🟢 Easy | Counting / Prefix Sum | `O(n)` | `O(n)` | [☕ Java](./1730-special-array-with-x-elements-greater-than-or-equal-x/special-array-with-x-elements-greater-than-or-equal-x.java) |
-| 8 | [Two Sum](https://leetcode.com/problems/two-sum) | 🟢 Easy | Hashing | `O(n)` | `O(n)` | [☕ Java](./1-two-sum/two-sum.java) |
-| 9 | [Unique 3-Digit Even Numbers](https://leetcode.com/problems/unique-3-digit-even-numbers) | 🟢 Easy | Hashing / Enumeration | `O(n^3)` | `O(1)` | [☕ Java](./3799-unique-3-digit-even-numbers/unique-3-digit-even-numbers.java) |
-| 10 | [Valid Anagram](https://leetcode.com/problems/valid-anagram) | 🟢 Easy | Hashing / Counting | `O(n)` | `O(1)` | [☕ Java](./242-valid-anagram/valid-anagram.java) |
-| 11 | [Group Anagrams](https://leetcode.com/problems/group-anagrams) | 🟠 Medium | Hashing | `O(n * k log k)` | `O(n * k)` | [☕ Java](./49-group-anagrams/group-anagrams.java) |
+| 5 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string) | 🟢 Easy | Counting | `O(n)` | `O(1)` | [☕ Java](./387-first-unique-character-in-a-string/first-unique-character-in-a-string.java) |
+| 6 | [How Many Numbers Are Smaller Than the Current Number](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number) | 🟢 Easy | Counting / Prefix Sum | `O(n + 101)` | `O(101)` | [☕ Java](./1482-how-many-numbers-are-smaller-than-the-current-number/how-many-numbers-are-smaller-than-the-current-number.java) |
+| 7 | [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays) | 🟢 Easy | Hashing | `O(m + n)` | `O(m)` | [☕ Java](./349-intersection-of-two-arrays/intersection-of-two-arrays.java) |
+| 8 | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings) | 🟢 Easy | Hashing | `O(n)` | `O(1)` | [☕ Java](./205-isomorphic-strings/isomorphic-strings.java) |
+| 9 | [Number of Good Pairs](https://leetcode.com/problems/number-of-good-pairs) | 🟢 Easy | Hashing / Counting | `O(n)` | `O(1)` | [☕ Java](./1635-number-of-good-pairs/number-of-good-pairs.java) |
+| 10 | [Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch) | 🟢 Easy | Counting | `O(n)` | `O(1)` | [☕ Java](./1802-number-of-students-unable-to-eat-lunch/number-of-students-unable-to-eat-lunch.java) |
+| 11 | [Special Array With X Elements Greater Than or Equal X](https://leetcode.com/problems/special-array-with-x-elements-greater-than-or-equal-x) | 🟢 Easy | Counting / Prefix Sum | `O(n)` | `O(n)` | [☕ Java](./1730-special-array-with-x-elements-greater-than-or-equal-x/special-array-with-x-elements-greater-than-or-equal-x.java) |
+| 12 | [Two Sum](https://leetcode.com/problems/two-sum) | 🟢 Easy | Hashing | `O(n)` | `O(n)` | [☕ Java](./1-two-sum/two-sum.java) |
+| 13 | [Unique 3-Digit Even Numbers](https://leetcode.com/problems/unique-3-digit-even-numbers) | 🟢 Easy | Hashing / Enumeration | `O(n^3)` | `O(1)` | [☕ Java](./3799-unique-3-digit-even-numbers/unique-3-digit-even-numbers.java) |
+| 14 | [Valid Anagram](https://leetcode.com/problems/valid-anagram) | 🟢 Easy | Hashing / Counting | `O(n)` | `O(1)` | [☕ Java](./242-valid-anagram/valid-anagram.java) |
+| 15 | [Group Anagrams](https://leetcode.com/problems/group-anagrams) | 🟠 Medium | Hashing | `O(n * k log k)` | `O(n * k)` | [☕ Java](./49-group-anagrams/group-anagrams.java) |
 
 </details>
 
 <details>
-<summary><b>👉 Two Pointers</b> &nbsp;—&nbsp; 10 problems &nbsp;(🟢 7 · 🟠 3)</summary>
+<summary><b>👉 Two Pointers</b> &nbsp;—&nbsp; 16 problems &nbsp;(🟢 11 · 🟠 4 · 🔴 1)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
 | 1 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array) | 🟢 Easy | Two Pointers | `O(m + n)` | `O(1)` | [☕ Java](./88-merge-sorted-array/merge-sorted-array.java) |
 | 2 | [Merge Strings Alternately](https://leetcode.com/problems/merge-strings-alternately) | 🟢 Easy | Two Pointers | `O(n + m)` | `O(n + m)` | [☕ Java](./1894-merge-strings-alternately/merge-strings-alternately.java) |
-| 3 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./26-remove-duplicates-from-sorted-array/remove-duplicates-from-sorted-array.java) |
-| 4 | [Remove Element](https://leetcode.com/problems/remove-element) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./27-remove-element/remove-element.java) |
-| 5 | [Reverse String](https://leetcode.com/problems/reverse-string) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./344-reverse-string/reverse-string.java) |
-| 6 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./125-valid-palindrome/valid-palindrome.java) |
-| 7 | [Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./680-valid-palindrome-ii/valid-palindrome-ii.java) |
-| 8 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number) | 🟠 Medium | Fast & Slow Pointers (Floyd's Cycle Detection) | `O(n)` | `O(1)` | [☕ Java](./287-find-the-duplicate-number/find-the-duplicate-number.java) |
-| 9 | [String Compression](https://leetcode.com/problems/string-compression) | 🟠 Medium | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./443-string-compression/string-compression.java) |
-| 10 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted) | 🟠 Medium | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./167-two-sum-ii-input-array-is-sorted/two-sum-ii-input-array-is-sorted.java) |
+| 3 | [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list) | 🟢 Easy | Fast & Slow Pointers | `O(n)` | `O(1)` | [☕ Java](./908-middle-of-the-linked-list/middle-of-the-linked-list.java) |
+| 4 | [Move Zeroes](https://leetcode.com/problems/move-zeroes) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./283-move-zeroes/move-zeroes.java) |
+| 5 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./26-remove-duplicates-from-sorted-array/remove-duplicates-from-sorted-array.java) |
+| 6 | [Remove Element](https://leetcode.com/problems/remove-element) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./27-remove-element/remove-element.java) |
+| 7 | [Reverse String](https://leetcode.com/problems/reverse-string) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./344-reverse-string/reverse-string.java) |
+| 8 | [Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./941-sort-array-by-parity/sort-array-by-parity.java) |
+| 9 | [Sort Array By Parity II](https://leetcode.com/problems/sort-array-by-parity-ii) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./958-sort-array-by-parity-ii/sort-array-by-parity-ii.java) |
+| 10 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./125-valid-palindrome/valid-palindrome.java) |
+| 11 | [Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii) | 🟢 Easy | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./680-valid-palindrome-ii/valid-palindrome-ii.java) |
+| 12 | [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number) | 🟠 Medium | Fast & Slow Pointers (Floyd's Cycle Detection) | `O(n)` | `O(1)` | [☕ Java](./287-find-the-duplicate-number/find-the-duplicate-number.java) |
+| 13 | [Sort Colors](https://leetcode.com/problems/sort-colors) | 🟠 Medium | Two Pointers (Dutch National Flag) | `O(n)` | `O(1)` | [☕ Java](./75-sort-colors/sort-colors.java) |
+| 14 | [String Compression](https://leetcode.com/problems/string-compression) | 🟠 Medium | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./443-string-compression/string-compression.java) |
+| 15 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted) | 🟠 Medium | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./167-two-sum-ii-input-array-is-sorted/two-sum-ii-input-array-is-sorted.java) |
+| 16 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water) | 🔴 Hard | Two Pointers | `O(n)` | `O(1)` | [☕ Java](./42-trapping-rain-water/trapping-rain-water.java) |
 
 </details>
 
@@ -167,7 +189,7 @@ pie showData
 </details>
 
 <details>
-<summary><b>🔍 Binary Search</b> &nbsp;—&nbsp; 14 problems &nbsp;(🟢 7 · 🟠 6 · 🔴 1)</summary>
+<summary><b>🔍 Binary Search</b> &nbsp;—&nbsp; 15 problems &nbsp;(🟢 7 · 🟠 7 · 🔴 1)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
@@ -179,34 +201,37 @@ pie showData
 | 6 | [Search Insert Position](https://leetcode.com/problems/search-insert-position) | 🟢 Easy | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./35-search-insert-position/search-insert-position.java) |
 | 7 | [Sqrt(x)](https://leetcode.com/problems/sqrtx) | 🟢 Easy | Binary Search | `O(log x)` | `O(1)` | [☕ Java](./69-sqrtx/sqrtx.java) |
 | 8 | [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array) | 🟠 Medium | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./34-find-first-and-last-position-of-element-in-sorted-array/find-first-and-last-position-of-element-in-sorted-array.java) |
-| 9 | [Find Peak Element](https://leetcode.com/problems/find-peak-element) | 🟠 Medium | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./162-find-peak-element/find-peak-element.java) |
-| 10 | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix) | 🟠 Medium | Binary Search | `O(log(m * n))` | `O(1)` | [☕ Java](./74-search-a-2d-matrix/search-a-2d-matrix.java) |
-| 11 | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array) | 🟠 Medium | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./33-search-in-rotated-sorted-array/search-in-rotated-sorted-array.java) |
-| 12 | [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii) | 🟠 Medium | Binary Search | `O(log n) average` | `O(1)` | [☕ Java](./81-search-in-rotated-sorted-array-ii/search-in-rotated-sorted-array-ii.java) |
-| 13 | [Zero Array Transformation II](https://leetcode.com/problems/zero-array-transformation-ii) | 🟠 Medium | Binary Search on Answer + Difference Array | `O((n + q) log q)` | `O(n)` | [☕ Java](./3643-zero-array-transformation-ii/zero-array-transformation-ii.java) |
-| 14 | [Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array) | 🔴 Hard | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./1185-find-in-mountain-array/find-in-mountain-array.java) |
+| 9 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array) | 🟠 Medium | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./153-find-minimum-in-rotated-sorted-array/find-minimum-in-rotated-sorted-array.java) |
+| 10 | [Find Peak Element](https://leetcode.com/problems/find-peak-element) | 🟠 Medium | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./162-find-peak-element/find-peak-element.java) |
+| 11 | [Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix) | 🟠 Medium | Binary Search | `O(log(m * n))` | `O(1)` | [☕ Java](./74-search-a-2d-matrix/search-a-2d-matrix.java) |
+| 12 | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array) | 🟠 Medium | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./33-search-in-rotated-sorted-array/search-in-rotated-sorted-array.java) |
+| 13 | [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii) | 🟠 Medium | Binary Search | `O(log n) average` | `O(1)` | [☕ Java](./81-search-in-rotated-sorted-array-ii/search-in-rotated-sorted-array-ii.java) |
+| 14 | [Zero Array Transformation II](https://leetcode.com/problems/zero-array-transformation-ii) | 🟠 Medium | Binary Search on Answer + Difference Array | `O((n + q) log q)` | `O(n)` | [☕ Java](./3643-zero-array-transformation-ii/zero-array-transformation-ii.java) |
+| 15 | [Find in Mountain Array](https://leetcode.com/problems/find-in-mountain-array) | 🔴 Hard | Binary Search | `O(log n)` | `O(1)` | [☕ Java](./1185-find-in-mountain-array/find-in-mountain-array.java) |
 
 </details>
 
 <details>
-<summary><b>📈 Prefix Sum & Difference Array</b> &nbsp;—&nbsp; 14 problems &nbsp;(🟢 3 · 🟠 9 · 🔴 2)</summary>
+<summary><b>📈 Prefix Sum & Difference Array</b> &nbsp;—&nbsp; 16 problems &nbsp;(🟢 5 · 🟠 9 · 🔴 2)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
-| 1 | [Find the Highest Altitude](https://leetcode.com/problems/find-the-highest-altitude) | 🟢 Easy | Prefix Sum | `O(n)` | `O(1)` | [☕ Java](./1833-find-the-highest-altitude/find-the-highest-altitude.java) |
-| 2 | [Maximum Population Year](https://leetcode.com/problems/maximum-population-year) | 🟢 Easy | Difference Array / Line Sweep | `O(n + 101)` | `O(101)` | [☕ Java](./1983-maximum-population-year/maximum-population-year.java) |
-| 3 | [Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array) | 🟢 Easy | Prefix Sum | `O(n)` | `O(1)` | [☕ Java](./1603-running-sum-of-1d-array/running-sum-of-1d-array.java) |
-| 4 | [Car Pooling](https://leetcode.com/problems/car-pooling) | 🟠 Medium | Difference Array / Line Sweep | `O(n log n)` | `O(n)` | [☕ Java](./1184-car-pooling/car-pooling.java) |
-| 5 | [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings) | 🟠 Medium | Difference Array / Prefix Sum | `O(n + bookings)` | `O(n)` | [☕ Java](./1206-corporate-flight-bookings/corporate-flight-bookings.java) |
-| 6 | [Describe the Painting](https://leetcode.com/problems/describe-the-painting) | 🟠 Medium | Difference Array / Line Sweep | `O(n log n)` | `O(n)` | [☕ Java](./2055-describe-the-painting/describe-the-painting.java) |
-| 7 | [Increment Submatrices by One](https://leetcode.com/problems/increment-submatrices-by-one) | 🟠 Medium | Difference Array / Prefix Sum | `O(q * n + n^2)` | `O(1)` | [☕ Java](./2625-increment-submatrices-by-one/increment-submatrices-by-one.java) |
-| 8 | [Maximum Frequency of an Element After Performing Operations I](https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i) | 🟠 Medium | Difference Array / Prefix Sum | `O(n + maxValue + k)` | `O(maxValue + k)` | [☕ Java](./3622-maximum-frequency-of-an-element-after-performing-operations-i/maximum-frequency-of-an-element-after-performing-operations-i.java) |
-| 9 | [Maximum Sum Obtained of Any Permutation](https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation) | 🟠 Medium | Difference Array / Greedy | `O(n log n + requests)` | `O(n)` | [☕ Java](./1695-maximum-sum-obtained-of-any-permutation/maximum-sum-obtained-of-any-permutation.java) |
-| 10 | [My Calendar II](https://leetcode.com/problems/my-calendar-ii) | 🟠 Medium | Difference Array / Line Sweep | `O(n) per booking` | `O(n)` | [☕ Java](./731-my-calendar-ii/my-calendar-ii.java) |
-| 11 | [Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii) | 🟠 Medium | Difference Array / Prefix Sum | `O(n + shifts)` | `O(n)` | [☕ Java](./2465-shifting-letters-ii/shifting-letters-ii.java) |
-| 12 | [Zero Array Transformation I](https://leetcode.com/problems/zero-array-transformation-i) | 🟠 Medium | Difference Array / Prefix Sum | `O(n + q)` | `O(n)` | [☕ Java](./3639-zero-array-transformation-i/zero-array-transformation-i.java) |
-| 13 | [Maximum Frequency of an Element After Performing Operations II](https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-ii) | 🔴 Hard | Difference Array / Line Sweep | `O(n log n)` | `O(n)` | [☕ Java](./3640-maximum-frequency-of-an-element-after-performing-operations-ii/maximum-frequency-of-an-element-after-performing-operations-ii.java) |
-| 14 | [My Calendar III](https://leetcode.com/problems/my-calendar-iii) | 🔴 Hard | Difference Array / Line Sweep | `O(n) per booking` | `O(n)` | [☕ Java](./732-my-calendar-iii/my-calendar-iii.java) |
+| 1 | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index) | 🟢 Easy | Prefix Sum | `O(n)` | `O(1)` | [☕ Java](./724-find-pivot-index/find-pivot-index.java) |
+| 2 | [Find the Highest Altitude](https://leetcode.com/problems/find-the-highest-altitude) | 🟢 Easy | Prefix Sum | `O(n)` | `O(1)` | [☕ Java](./1833-find-the-highest-altitude/find-the-highest-altitude.java) |
+| 3 | [Maximum Population Year](https://leetcode.com/problems/maximum-population-year) | 🟢 Easy | Difference Array / Line Sweep | `O(n + 101)` | `O(101)` | [☕ Java](./1983-maximum-population-year/maximum-population-year.java) |
+| 4 | [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable) | 🟢 Easy | Prefix Sum | `O(n) build` | `O(n)` | [☕ Java](./303-range-sum-query-immutable/range-sum-query-immutable.java) |
+| 5 | [Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array) | 🟢 Easy | Prefix Sum | `O(n)` | `O(1)` | [☕ Java](./1603-running-sum-of-1d-array/running-sum-of-1d-array.java) |
+| 6 | [Car Pooling](https://leetcode.com/problems/car-pooling) | 🟠 Medium | Difference Array / Line Sweep | `O(n log n)` | `O(n)` | [☕ Java](./1184-car-pooling/car-pooling.java) |
+| 7 | [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings) | 🟠 Medium | Difference Array / Prefix Sum | `O(n + bookings)` | `O(n)` | [☕ Java](./1206-corporate-flight-bookings/corporate-flight-bookings.java) |
+| 8 | [Describe the Painting](https://leetcode.com/problems/describe-the-painting) | 🟠 Medium | Difference Array / Line Sweep | `O(n log n)` | `O(n)` | [☕ Java](./2055-describe-the-painting/describe-the-painting.java) |
+| 9 | [Increment Submatrices by One](https://leetcode.com/problems/increment-submatrices-by-one) | 🟠 Medium | Difference Array / Prefix Sum | `O(q * n + n^2)` | `O(1)` | [☕ Java](./2625-increment-submatrices-by-one/increment-submatrices-by-one.java) |
+| 10 | [Maximum Frequency of an Element After Performing Operations I](https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i) | 🟠 Medium | Difference Array / Prefix Sum | `O(n + maxValue + k)` | `O(maxValue + k)` | [☕ Java](./3622-maximum-frequency-of-an-element-after-performing-operations-i/maximum-frequency-of-an-element-after-performing-operations-i.java) |
+| 11 | [Maximum Sum Obtained of Any Permutation](https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation) | 🟠 Medium | Difference Array / Greedy | `O(n log n + requests)` | `O(n)` | [☕ Java](./1695-maximum-sum-obtained-of-any-permutation/maximum-sum-obtained-of-any-permutation.java) |
+| 12 | [My Calendar II](https://leetcode.com/problems/my-calendar-ii) | 🟠 Medium | Difference Array / Line Sweep | `O(n) per booking` | `O(n)` | [☕ Java](./731-my-calendar-ii/my-calendar-ii.java) |
+| 13 | [Shifting Letters II](https://leetcode.com/problems/shifting-letters-ii) | 🟠 Medium | Difference Array / Prefix Sum | `O(n + shifts)` | `O(n)` | [☕ Java](./2465-shifting-letters-ii/shifting-letters-ii.java) |
+| 14 | [Zero Array Transformation I](https://leetcode.com/problems/zero-array-transformation-i) | 🟠 Medium | Difference Array / Prefix Sum | `O(n + q)` | `O(n)` | [☕ Java](./3639-zero-array-transformation-i/zero-array-transformation-i.java) |
+| 15 | [Maximum Frequency of an Element After Performing Operations II](https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-ii) | 🔴 Hard | Difference Array / Line Sweep | `O(n log n)` | `O(n)` | [☕ Java](./3640-maximum-frequency-of-an-element-after-performing-operations-ii/maximum-frequency-of-an-element-after-performing-operations-ii.java) |
+| 16 | [My Calendar III](https://leetcode.com/problems/my-calendar-iii) | 🔴 Hard | Difference Array / Line Sweep | `O(n) per booking` | `O(n)` | [☕ Java](./732-my-calendar-iii/my-calendar-iii.java) |
 
 </details>
 
@@ -224,7 +249,7 @@ pie showData
 </details>
 
 <details>
-<summary><b>🔢 Matrix</b> &nbsp;—&nbsp; 11 problems &nbsp;(🟢 9 · 🟠 2)</summary>
+<summary><b>🔢 Matrix</b> &nbsp;—&nbsp; 12 problems &nbsp;(🟢 10 · 🟠 2)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
@@ -232,57 +257,184 @@ pie showData
 | 2 | [Count Negative Numbers in a Sorted Matrix](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix) | 🟢 Easy | Matrix / Staircase Search | `O(m + n)` | `O(1)` | [☕ Java](./1476-count-negative-numbers-in-a-sorted-matrix/count-negative-numbers-in-a-sorted-matrix.java) |
 | 3 | [Determine Whether Matrix Can Be Obtained By Rotation](https://leetcode.com/problems/determine-whether-matrix-can-be-obtained-by-rotation) | 🟢 Easy | Matrix | `O(n^2)` | `O(n^2)` | [☕ Java](./2015-determine-whether-matrix-can-be-obtained-by-rotation/determine-whether-matrix-can-be-obtained-by-rotation.java) |
 | 4 | [Flipping an Image](https://leetcode.com/problems/flipping-an-image) | 🟢 Easy | Matrix / Two Pointers | `O(n^2)` | `O(1)` | [☕ Java](./861-flipping-an-image/flipping-an-image.java) |
-| 5 | [Lucky Numbers in a Matrix](https://leetcode.com/problems/lucky-numbers-in-a-matrix) | 🟢 Easy | Matrix | `O(m * n + m^2)` | `O(1)` | [☕ Java](./1496-lucky-numbers-in-a-matrix/lucky-numbers-in-a-matrix.java) |
-| 6 | [Matrix Diagonal Sum](https://leetcode.com/problems/matrix-diagonal-sum) | 🟢 Easy | Matrix | `O(n)` | `O(1)` | [☕ Java](./1677-matrix-diagonal-sum/matrix-diagonal-sum.java) |
-| 7 | [Reshape the Matrix](https://leetcode.com/problems/reshape-the-matrix) | 🟢 Easy | Matrix | `O(m * n)` | `O(r * c)` | [☕ Java](./566-reshape-the-matrix/reshape-the-matrix.java) |
-| 8 | [Richest Customer Wealth](https://leetcode.com/problems/richest-customer-wealth) | 🟢 Easy | Matrix | `O(m * n)` | `O(1)` | [☕ Java](./1791-richest-customer-wealth/richest-customer-wealth.java) |
-| 9 | [Transpose Matrix](https://leetcode.com/problems/transpose-matrix) | 🟢 Easy | Matrix | `O(m * n)` | `O(m * n)` | [☕ Java](./898-transpose-matrix/transpose-matrix.java) |
-| 10 | [Search a 2D Matrix II](https://leetcode.com/problems/search-a-2d-matrix-ii) | 🟠 Medium | Matrix / Staircase Search | `O(m + n)` | `O(1)` | [☕ Java](./240-search-a-2d-matrix-ii/search-a-2d-matrix-ii.java) |
-| 11 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix) | 🟠 Medium | Matrix | `O(m * n)` | `O(1)` | [☕ Java](./54-spiral-matrix/spiral-matrix.java) |
+| 5 | [Island Perimeter](https://leetcode.com/problems/island-perimeter) | 🟢 Easy | Matrix | `O(m*n)` | `O(1)` | [☕ Java](./463-island-perimeter/island-perimeter.java) |
+| 6 | [Lucky Numbers in a Matrix](https://leetcode.com/problems/lucky-numbers-in-a-matrix) | 🟢 Easy | Matrix | `O(m * n + m^2)` | `O(1)` | [☕ Java](./1496-lucky-numbers-in-a-matrix/lucky-numbers-in-a-matrix.java) |
+| 7 | [Matrix Diagonal Sum](https://leetcode.com/problems/matrix-diagonal-sum) | 🟢 Easy | Matrix | `O(n)` | `O(1)` | [☕ Java](./1677-matrix-diagonal-sum/matrix-diagonal-sum.java) |
+| 8 | [Reshape the Matrix](https://leetcode.com/problems/reshape-the-matrix) | 🟢 Easy | Matrix | `O(m * n)` | `O(r * c)` | [☕ Java](./566-reshape-the-matrix/reshape-the-matrix.java) |
+| 9 | [Richest Customer Wealth](https://leetcode.com/problems/richest-customer-wealth) | 🟢 Easy | Matrix | `O(m * n)` | `O(1)` | [☕ Java](./1791-richest-customer-wealth/richest-customer-wealth.java) |
+| 10 | [Transpose Matrix](https://leetcode.com/problems/transpose-matrix) | 🟢 Easy | Matrix | `O(m * n)` | `O(m * n)` | [☕ Java](./898-transpose-matrix/transpose-matrix.java) |
+| 11 | [Search a 2D Matrix II](https://leetcode.com/problems/search-a-2d-matrix-ii) | 🟠 Medium | Matrix / Staircase Search | `O(m + n)` | `O(1)` | [☕ Java](./240-search-a-2d-matrix-ii/search-a-2d-matrix-ii.java) |
+| 12 | [Spiral Matrix](https://leetcode.com/problems/spiral-matrix) | 🟠 Medium | Matrix | `O(m * n)` | `O(1)` | [☕ Java](./54-spiral-matrix/spiral-matrix.java) |
 
 </details>
 
 <details>
-<summary><b>📚 Stack</b> &nbsp;—&nbsp; 1 problem &nbsp;(🟢 1)</summary>
+<summary><b>🔗 Linked Lists</b> &nbsp;—&nbsp; 15 problems &nbsp;(🟢 7 · 🟠 8)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
-| 1 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses) | 🟢 Easy | Stack | `O(n)` | `O(n)` | [☕ Java](./20-valid-parentheses/valid-parentheses.java) |
+| 1 | [Convert Binary Number in a Linked List to Integer](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer) | 🟢 Easy | Linked List | `O(n)` | `O(1)` | [☕ Java](./1411-convert-binary-number-in-a-linked-list-to-integer/convert-binary-number-in-a-linked-list-to-integer.java) |
+| 2 | [Intersection of Two Linked Lists](https://leetcode.com/problems/intersection-of-two-linked-lists) | 🟢 Easy | Linked List + Two Pointers | `O(m + n)` | `O(1)` | [☕ Java](./160-intersection-of-two-linked-lists/intersection-of-two-linked-lists.java) |
+| 3 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists) | 🟢 Easy | Linked List | `O(m + n)` | `O(1)` | [☕ Java](./21-merge-two-sorted-lists/merge-two-sorted-lists.java) |
+| 4 | [Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list) | 🟢 Easy | Linked List + Fast & Slow Pointers | `O(n)` | `O(1)` | [☕ Java](./234-palindrome-linked-list/palindrome-linked-list.java) |
+| 5 | [Remove Duplicates from Sorted List](https://leetcode.com/problems/remove-duplicates-from-sorted-list) | 🟢 Easy | Linked List | `O(n)` | `O(1)` | [☕ Java](./83-remove-duplicates-from-sorted-list/remove-duplicates-from-sorted-list.java) |
+| 6 | [Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements) | 🟢 Easy | Linked List | `O(n)` | `O(1)` | [☕ Java](./203-remove-linked-list-elements/remove-linked-list-elements.java) |
+| 7 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list) | 🟢 Easy | Linked List | `O(n)` | `O(1)` | [☕ Java](./206-reverse-linked-list/reverse-linked-list.java) |
+| 8 | [Delete the Middle Node of a Linked List](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list) | 🟠 Medium | Linked List + Fast & Slow Pointers | `O(n)` | `O(1)` | [☕ Java](./2216-delete-the-middle-node-of-a-linked-list/delete-the-middle-node-of-a-linked-list.java) |
+| 9 | [Find the Minimum and Maximum Number of Nodes Between Critical Points](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points) | 🟠 Medium | Linked List | `O(n)` | `O(1)` | [☕ Java](./2182-find-the-minimum-and-maximum-number-of-nodes-between-critical-points/find-the-minimum-and-maximum-number-of-nodes-between-critical-points.java) |
+| 10 | [Insert Greatest Common Divisors in Linked List](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list) | 🟠 Medium | Linked List + Math | `O(n log M)` | `O(1)` | [☕ Java](./2903-insert-greatest-common-divisors-in-linked-list/insert-greatest-common-divisors-in-linked-list.java) |
+| 11 | [Merge Nodes in Between Zeros](https://leetcode.com/problems/merge-nodes-in-between-zeros) | 🟠 Medium | Linked List | `O(n)` | `O(1)` | [☕ Java](./2299-merge-nodes-in-between-zeros/merge-nodes-in-between-zeros.java) |
+| 12 | [Remove Duplicates from Sorted List II](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii) | 🟠 Medium | Linked List | `O(n)` | `O(1)` | [☕ Java](./82-remove-duplicates-from-sorted-list-ii/remove-duplicates-from-sorted-list-ii.java) |
+| 13 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list) | 🟠 Medium | Linked List + Two Pointers | `O(n)` | `O(1)` | [☕ Java](./19-remove-nth-node-from-end-of-list/remove-nth-node-from-end-of-list.java) |
+| 14 | [Reorder List](https://leetcode.com/problems/reorder-list) | 🟠 Medium | Linked List + Fast & Slow Pointers | `O(n)` | `O(1)` | [☕ Java](./143-reorder-list/reorder-list.java) |
+| 15 | [Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list) | 🟠 Medium | Linked List + Two Pointers | `O(n)` | `O(1)` | [☕ Java](./528-swapping-nodes-in-a-linked-list/swapping-nodes-in-a-linked-list.java) |
 
 </details>
 
 <details>
-<summary><b>🌳 Trees</b> &nbsp;—&nbsp; 1 problem &nbsp;(🟠 1)</summary>
+<summary><b>📚 Stack</b> &nbsp;—&nbsp; 15 problems &nbsp;(🟢 7 · 🟠 7 · 🔴 1)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
-| 1 | [Count Nodes Equal to Average of Subtree](https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree) | 🟠 Medium | Tree DFS (Post-order) | `O(n)` | `O(h)` | [☕ Java](./2347-count-nodes-equal-to-average-of-subtree/count-nodes-equal-to-average-of-subtree.java) |
+| 1 | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare) | 🟢 Easy | Stack | `O(m + n)` | `O(m + n)` | [☕ Java](./874-backspace-string-compare/backspace-string-compare.java) |
+| 2 | [Clear Digits](https://leetcode.com/problems/clear-digits) | 🟢 Easy | Stack | `O(n)` | `O(n)` | [☕ Java](./3447-clear-digits/clear-digits.java) |
+| 3 | [Make The String Great](https://leetcode.com/problems/make-the-string-great) | 🟢 Easy | Stack | `O(n)` | `O(n)` | [☕ Java](./1666-make-the-string-great/make-the-string-great.java) |
+| 4 | [Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses) | 🟢 Easy | Stack | `O(n)` | `O(1)` | [☕ Java](./1737-maximum-nesting-depth-of-the-parentheses/maximum-nesting-depth-of-the-parentheses.java) |
+| 5 | [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i) | 🟢 Easy | Monotonic Stack | `O(m + n)` | `O(n)` | [☕ Java](./496-next-greater-element-i/next-greater-element-i.java) |
+| 6 | [Remove Outermost Parentheses](https://leetcode.com/problems/remove-outermost-parentheses) | 🟢 Easy | Stack | `O(n)` | `O(n)` | [☕ Java](./1078-remove-outermost-parentheses/remove-outermost-parentheses.java) |
+| 7 | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses) | 🟢 Easy | Stack | `O(n)` | `O(n)` | [☕ Java](./20-valid-parentheses/valid-parentheses.java) |
+| 8 | [Asteroid Collision](https://leetcode.com/problems/asteroid-collision) | 🟠 Medium | Stack | `O(n)` | `O(n)` | [☕ Java](./735-asteroid-collision/asteroid-collision.java) |
+| 9 | [Build an Array With Stack Operations](https://leetcode.com/problems/build-an-array-with-stack-operations) | 🟠 Medium | Stack (simulation) | `O(n)` | `O(1)` | [☕ Java](./1552-build-an-array-with-stack-operations/build-an-array-with-stack-operations.java) |
+| 10 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures) | 🟠 Medium | Monotonic Stack | `O(n)` | `O(n)` | [☕ Java](./739-daily-temperatures/daily-temperatures.java) |
+| 11 | [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii) | 🟠 Medium | Monotonic Stack | `O(n)` | `O(n)` | [☕ Java](./503-next-greater-element-ii/next-greater-element-ii.java) |
+| 12 | [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters) | 🟠 Medium | Monotonic Stack | `O(n)` | `O(1)` | [☕ Java](./316-remove-duplicate-letters/remove-duplicate-letters.java) |
+| 13 | [Removing Stars From a String](https://leetcode.com/problems/removing-stars-from-a-string) | 🟠 Medium | Stack | `O(n)` | `O(n)` | [☕ Java](./2470-removing-stars-from-a-string/removing-stars-from-a-string.java) |
+| 14 | [Simplify Path](https://leetcode.com/problems/simplify-path) | 🟠 Medium | Stack | `O(n)` | `O(n)` | [☕ Java](./71-simplify-path/simplify-path.java) |
+| 15 | [Basic Calculator](https://leetcode.com/problems/basic-calculator) | 🔴 Hard | Stack | `O(n)` | `O(n)` | [☕ Java](./224-basic-calculator/basic-calculator.java) |
 
 </details>
 
 <details>
-<summary><b>🧠 Dynamic Programming & Classic Algorithms</b> &nbsp;—&nbsp; 4 problems &nbsp;(🟢 1 · 🟠 2 · 🔴 1)</summary>
+<summary><b>🌳 Trees</b> &nbsp;—&nbsp; 21 problems &nbsp;(🟢 14 · 🟠 5 · 🔴 2)</summary>
+
+| # | Problem | Difficulty | Technique | Time | Space | Code |
+|:---:|---|---|---|---|---|:---:|
+| 1 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree) | 🟢 Easy | Tree DFS | `O(n)` | `O(h)` | [☕ Java](./110-balanced-binary-tree/balanced-binary-tree.java) |
+| 2 | [Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal) | 🟢 Easy | Tree DFS (iterative) | `O(n)` | `O(h)` | [☕ Java](./94-binary-tree-inorder-traversal/binary-tree-inorder-traversal.java) |
+| 3 | [Binary Tree Paths](https://leetcode.com/problems/binary-tree-paths) | 🟢 Easy | Tree DFS | `O(n * h)` | `O(h)` | [☕ Java](./257-binary-tree-paths/binary-tree-paths.java) |
+| 4 | [Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree) | 🟢 Easy | Binary Search Tree | `O(n)` | `O(log n)` | [☕ Java](./108-convert-sorted-array-to-binary-search-tree/convert-sorted-array-to-binary-search-tree.java) |
+| 5 | [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree) | 🟢 Easy | Tree BFS (bottom-up) | `O(n)` | `O(n)` | [☕ Java](./543-diameter-of-binary-tree/diameter-of-binary-tree.java) |
+| 6 | [Find Mode in Binary Search Tree](https://leetcode.com/problems/find-mode-in-binary-search-tree) | 🟢 Easy | Binary Search Tree | `O(n)` | `O(h)` | [☕ Java](./501-find-mode-in-binary-search-tree/find-mode-in-binary-search-tree.java) |
+| 7 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree) | 🟢 Easy | Tree DFS | `O(n)` | `O(h)` | [☕ Java](./226-invert-binary-tree/invert-binary-tree.java) |
+| 8 | [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree) | 🟢 Easy | Tree DFS | `O(n)` | `O(h)` | [☕ Java](./104-maximum-depth-of-binary-tree/maximum-depth-of-binary-tree.java) |
+| 9 | [Merge Two Binary Trees](https://leetcode.com/problems/merge-two-binary-trees) | 🟢 Easy | Tree DFS | `O(min(m` | `O(h)` | [☕ Java](./617-merge-two-binary-trees/merge-two-binary-trees.java) |
+| 10 | [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree) | 🟢 Easy | Tree BFS | `O(n)` | `O(w)` | [☕ Java](./111-minimum-depth-of-binary-tree/minimum-depth-of-binary-tree.java) |
+| 11 | [Path Sum](https://leetcode.com/problems/path-sum) | 🟢 Easy | Tree DFS | `O(n)` | `O(h)` | [☕ Java](./112-path-sum/path-sum.java) |
+| 12 | [Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree) | 🟢 Easy | Binary Search Tree | `O(h)` | `O(1)` | [☕ Java](./783-search-in-a-binary-search-tree/search-in-a-binary-search-tree.java) |
+| 13 | [Sum of Left Leaves](https://leetcode.com/problems/sum-of-left-leaves) | 🟢 Easy | Tree DFS | `O(n)` | `O(h)` | [☕ Java](./404-sum-of-left-leaves/sum-of-left-leaves.java) |
+| 14 | [Symmetric Tree](https://leetcode.com/problems/symmetric-tree) | 🟢 Easy | Tree DFS | `O(n)` | `O(h)` | [☕ Java](./101-symmetric-tree/symmetric-tree.java) |
+| 15 | [Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal) | 🟠 Medium | Tree BFS | `O(n)` | `O(w)` | [☕ Java](./103-binary-tree-zigzag-level-order-traversal/binary-tree-zigzag-level-order-traversal.java) |
+| 16 | [Construct Binary Tree from Inorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal) | 🟠 Medium | Tree DFS | `O(n)` | `O(n)` | [☕ Java](./106-construct-binary-tree-from-inorder-and-postorder-traversal/construct-binary-tree-from-inorder-and-postorder-traversal.java) |
+| 17 | [Count Nodes Equal to Average of Subtree](https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree) | 🟠 Medium | Tree DFS (Post-order) | `O(n)` | `O(h)` | [☕ Java](./2347-count-nodes-equal-to-average-of-subtree/count-nodes-equal-to-average-of-subtree.java) |
+| 18 | [Longest ZigZag Path in a Binary Tree](https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree) | 🟠 Medium | Tree DFS | `O(n)` | `O(h)` | [☕ Java](./1474-longest-zigzag-path-in-a-binary-tree/longest-zigzag-path-in-a-binary-tree.java) |
+| 19 | [Path Sum III](https://leetcode.com/problems/path-sum-iii) | 🟠 Medium | Tree DFS + Prefix Sum | `O(n)` | `O(h)` | [☕ Java](./437-path-sum-iii/path-sum-iii.java) |
+| 20 | [Binary Tree Cameras](https://leetcode.com/problems/binary-tree-cameras) | 🔴 Hard | Tree DFS + Greedy | `O(n)` | `O(h)` | [☕ Java](./1008-binary-tree-cameras/binary-tree-cameras.java) |
+| 21 | [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree) | 🔴 Hard | Tree BFS | `O(n)` | `O(n)` | [☕ Java](./297-serialize-and-deserialize-binary-tree/serialize-and-deserialize-binary-tree.java) |
+
+</details>
+
+<details>
+<summary><b>🕸️ Graphs</b> &nbsp;—&nbsp; 14 problems &nbsp;(🟢 4 · 🟠 10)</summary>
+
+| # | Problem | Difficulty | Technique | Time | Space | Code |
+|:---:|---|---|---|---|---|:---:|
+| 1 | [Find Center of Star Graph](https://leetcode.com/problems/find-center-of-star-graph) | 🟢 Easy | Graph (degree) | `O(1)` | `O(1)` | [☕ Java](./1916-find-center-of-star-graph/find-center-of-star-graph.java) |
+| 2 | [Find if Path Exists in Graph](https://leetcode.com/problems/find-if-path-exists-in-graph) | 🟢 Easy | Union-Find | `O(E * α(n))` | `O(n)` | [☕ Java](./2121-find-if-path-exists-in-graph/find-if-path-exists-in-graph.java) |
+| 3 | [Find the Town Judge](https://leetcode.com/problems/find-the-town-judge) | 🟢 Easy | Graph (in/out degree) | `O(n + t)` | `O(n)` | [☕ Java](./1039-find-the-town-judge/find-the-town-judge.java) |
+| 4 | [Flood Fill](https://leetcode.com/problems/flood-fill) | 🟢 Easy | Graph BFS | `O(m*n)` | `O(m*n)` | [☕ Java](./733-flood-fill/flood-fill.java) |
+| 5 | [Course Schedule](https://leetcode.com/problems/course-schedule) | 🟠 Medium | Graph (Topological Sort) | `O(V + E)` | `O(V + E)` | [☕ Java](./207-course-schedule/course-schedule.java) |
+| 6 | [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states) | 🟠 Medium | Graph (Topological Sort) | `O(V + E)` | `O(V + E)` | [☕ Java](./820-find-eventual-safe-states/find-eventual-safe-states.java) |
+| 7 | [Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite) | 🟠 Medium | Graph BFS (two-colouring) | `O(V + E)` | `O(V)` | [☕ Java](./801-is-graph-bipartite/is-graph-bipartite.java) |
+| 8 | [Jump Game III](https://leetcode.com/problems/jump-game-iii) | 🟠 Medium | Graph BFS | `O(n)` | `O(n)` | [☕ Java](./1428-jump-game-iii/jump-game-iii.java) |
+| 9 | [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points) | 🟠 Medium | Minimum Spanning Tree (Prim) | `O(n^2)` | `O(n)` | [☕ Java](./1706-min-cost-to-connect-all-points/min-cost-to-connect-all-points.java) |
+| 10 | [Minimum Number of Vertices to Reach All Nodes](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes) | 🟠 Medium | Graph (in-degree) | `O(n + e)` | `O(n)` | [☕ Java](./1661-minimum-number-of-vertices-to-reach-all-nodes/minimum-number-of-vertices-to-reach-all-nodes.java) |
+| 11 | [Minimum Score of a Path Between Two Cities](https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities) | 🟠 Medium | Union-Find | `O(E * α(n))` | `O(n)` | [☕ Java](./2582-minimum-score-of-a-path-between-two-cities/minimum-score-of-a-path-between-two-cities.java) |
+| 12 | [Number of Enclaves](https://leetcode.com/problems/number-of-enclaves) | 🟠 Medium | Graph BFS | `O(m*n)` | `O(m*n)` | [☕ Java](./1073-number-of-enclaves/number-of-enclaves.java) |
+| 13 | [Reorder Routes to Make All Paths Lead to the City Zero](https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero) | 🟠 Medium | Graph BFS | `O(n)` | `O(n)` | [☕ Java](./1576-reorder-routes-to-make-all-paths-lead-to-the-city-zero/reorder-routes-to-make-all-paths-lead-to-the-city-zero.java) |
+| 14 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges) | 🟠 Medium | Graph BFS (multi-source) | `O(m*n)` | `O(m*n)` | [☕ Java](./1036-rotting-oranges/rotting-oranges.java) |
+
+</details>
+
+<details>
+<summary><b>⛰️ Heaps</b> &nbsp;—&nbsp; 3 problems &nbsp;(🔴 3)</summary>
+
+| # | Problem | Difficulty | Technique | Time | Space | Code |
+|:---:|---|---|---|---|---|:---:|
+| 1 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows) | 🔴 Hard | Heap / Pruning | `O(m * k * n log(k*n))` | `O(k * n)` | [☕ Java](./1550-find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows.java) |
+| 2 | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists) | 🔴 Hard | Heap | `O(N log k)` | `O(k)` | [☕ Java](./23-merge-k-sorted-lists/merge-k-sorted-lists.java) |
+| 3 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water) | 🔴 Hard | Heap (Dijkstra variant) | `O(n^2 log n)` | `O(n^2)` | [☕ Java](./794-swim-in-rising-water/swim-in-rising-water.java) |
+
+</details>
+
+<details>
+<summary><b>🎯 Greedy & Intervals</b> &nbsp;—&nbsp; 4 problems &nbsp;(🟢 2 · 🟠 2)</summary>
+
+| # | Problem | Difficulty | Technique | Time | Space | Code |
+|:---:|---|---|---|---|---|:---:|
+| 1 | [Array Partition](https://leetcode.com/problems/array-partition) | 🟢 Easy | Greedy (Sorting) | `O(n log n)` | `O(1)` | [☕ Java](./561-array-partition/array-partition.java) |
+| 2 | [Assign Cookies](https://leetcode.com/problems/assign-cookies) | 🟢 Easy | Greedy | `O(n log n + m log m)` | `O(1)` | [☕ Java](./455-assign-cookies/assign-cookies.java) |
+| 3 | [Dota2 Senate](https://leetcode.com/problems/dota2-senate) | 🟠 Medium | Greedy (Queue simulation) | `O(n)` | `O(n)` | [☕ Java](./649-dota2-senate/dota2-senate.java) |
+| 4 | [Merge Intervals](https://leetcode.com/problems/merge-intervals) | 🟠 Medium | Intervals (Sorting) | `O(n log n)` | `O(n)` | [☕ Java](./56-merge-intervals/merge-intervals.java) |
+
+</details>
+
+<details>
+<summary><b>↩️ Backtracking</b> &nbsp;—&nbsp; 1 problem &nbsp;(🟠 1)</summary>
+
+| # | Problem | Difficulty | Technique | Time | Space | Code |
+|:---:|---|---|---|---|---|:---:|
+| 1 | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses) | 🟠 Medium | Backtracking | `O(4^n / sqrt(n))` | `O(n)` | [☕ Java](./22-generate-parentheses/generate-parentheses.java) |
+
+</details>
+
+<details>
+<summary><b>🧠 Dynamic Programming & Classic Algorithms</b> &nbsp;—&nbsp; 6 problems &nbsp;(🟢 1 · 🟠 3 · 🔴 2)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
 | 1 | [Majority Element](https://leetcode.com/problems/majority-element) | 🟢 Easy | Boyer-Moore Voting | `O(n)` | `O(1)` | [☕ Java](./169-majority-element/majority-element.java) |
-| 2 | [Maximum Absolute Sum of Any Subarray](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray) | 🟠 Medium | Kadane's Algorithm | `O(n)` | `O(1)` | [☕ Java](./1849-maximum-absolute-sum-of-any-subarray/maximum-absolute-sum-of-any-subarray.java) |
-| 3 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray) | 🟠 Medium | Kadane's Algorithm | `O(n)` | `O(1)` | [☕ Java](./53-maximum-subarray/maximum-subarray.java) |
-| 4 | [Maximum Score of Non-overlapping Intervals](https://leetcode.com/problems/maximum-score-of-non-overlapping-intervals) | 🔴 Hard | Dynamic Programming + Binary Search | `O(n log n)` | `O(n)` | [☕ Java](./3562-maximum-score-of-non-overlapping-intervals/maximum-score-of-non-overlapping-intervals.java) |
+| 2 | [Edit Distance](https://leetcode.com/problems/edit-distance) | 🟠 Medium | Dynamic Programming | `O(m*n)` | `O(n)` | [☕ Java](./72-edit-distance/edit-distance.java) |
+| 3 | [Maximum Absolute Sum of Any Subarray](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray) | 🟠 Medium | Kadane's Algorithm | `O(n)` | `O(1)` | [☕ Java](./1849-maximum-absolute-sum-of-any-subarray/maximum-absolute-sum-of-any-subarray.java) |
+| 4 | [Maximum Subarray](https://leetcode.com/problems/maximum-subarray) | 🟠 Medium | Kadane's Algorithm | `O(n)` | `O(1)` | [☕ Java](./53-maximum-subarray/maximum-subarray.java) |
+| 5 | [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum) | 🔴 Hard | Divide & Conquer (Merge Sort) | `O(n log n)` | `O(n)` | [☕ Java](./327-count-of-range-sum/count-of-range-sum.java) |
+| 6 | [Maximum Score of Non-overlapping Intervals](https://leetcode.com/problems/maximum-score-of-non-overlapping-intervals) | 🔴 Hard | Dynamic Programming + Binary Search | `O(n log n)` | `O(n)` | [☕ Java](./3562-maximum-score-of-non-overlapping-intervals/maximum-score-of-non-overlapping-intervals.java) |
 
 </details>
 
 <details>
-<summary><b>🔤 Strings & Sorting</b> &nbsp;—&nbsp; 1 problem &nbsp;(🟢 1)</summary>
+<summary><b>🏗️ Design</b> &nbsp;—&nbsp; 3 problems &nbsp;(🟢 2 · 🟠 1)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
-| 1 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix) | 🟢 Easy | Strings / Sorting | `O(n * m log n)` | `O(1)` | [☕ Java](./14-longest-common-prefix/longest-common-prefix.java) |
+| 1 | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks) | 🟢 Easy | Design (Stack) | `amortized O(1)` | `O(n)` | [☕ Java](./232-implement-queue-using-stacks/implement-queue-using-stacks.java) |
+| 2 | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues) | 🟢 Easy | Design (Queue) | `push O(n)` | `O(n)` | [☕ Java](./225-implement-stack-using-queues/implement-stack-using-queues.java) |
+| 3 | [LRU Cache](https://leetcode.com/problems/lru-cache) | 🟠 Medium | Design (Hash Map + Doubly Linked List) | `O(1) per operation` | `O(capacity)` | [☕ Java](./146-lru-cache/lru-cache.java) |
 
 </details>
 
 <details>
-<summary><b>➗ Math</b> &nbsp;—&nbsp; 11 problems &nbsp;(🟢 10 · 🟠 1)</summary>
+<summary><b>🔤 Strings & Sorting</b> &nbsp;—&nbsp; 3 problems &nbsp;(🟢 3)</summary>
+
+| # | Problem | Difficulty | Technique | Time | Space | Code |
+|:---:|---|---|---|---|---|:---:|
+| 1 | [Length of Last Word](https://leetcode.com/problems/length-of-last-word) | 🟢 Easy | Strings | `O(n)` | `O(1)` | [☕ Java](./58-length-of-last-word/length-of-last-word.java) |
+| 2 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix) | 🟢 Easy | Strings / Sorting | `O(n * m log n)` | `O(1)` | [☕ Java](./14-longest-common-prefix/longest-common-prefix.java) |
+| 3 | [Rank Transform of an Array](https://leetcode.com/problems/rank-transform-of-an-array) | 🟢 Easy | Sorting + Hashing | `O(n log n)` | `O(n)` | [☕ Java](./1256-rank-transform-of-an-array/rank-transform-of-an-array.java) |
+
+</details>
+
+<details>
+<summary><b>➗ Math</b> &nbsp;—&nbsp; 16 problems &nbsp;(🟢 13 · 🟠 3)</summary>
 
 | # | Problem | Difficulty | Technique | Time | Space | Code |
 |:---:|---|---|---|---|---|:---:|
@@ -293,119 +445,15 @@ pie showData
 | 5 | [Find Numbers with Even Number of Digits](https://leetcode.com/problems/find-numbers-with-even-number-of-digits) | 🟢 Easy | Math | `O(n)` | `O(1)` | [☕ Java](./1421-find-numbers-with-even-number-of-digits/find-numbers-with-even-number-of-digits.java) |
 | 6 | [Minimum Cost to Move Chips to The Same Position](https://leetcode.com/problems/minimum-cost-to-move-chips-to-the-same-position) | 🟢 Easy | Math / Greedy | `O(n)` | `O(1)` | [☕ Java](./1329-minimum-cost-to-move-chips-to-the-same-position/minimum-cost-to-move-chips-to-the-same-position.java) |
 | 7 | [Palindrome Number](https://leetcode.com/problems/palindrome-number) | 🟢 Easy | Math | `O(log10 n)` | `O(1)` | [☕ Java](./9-palindrome-number/palindrome-number.java) |
-| 8 | [Plus One](https://leetcode.com/problems/plus-one) | 🟢 Easy | Math / Array Simulation | `O(n)` | `O(1)` | [☕ Java](./66-plus-one/plus-one.java) |
-| 9 | [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap) | 🟢 Easy | Math / Geometry | `O(1)` | `O(1)` | [☕ Java](./866-rectangle-overlap/rectangle-overlap.java) |
-| 10 | [Subtract the Product and Sum of Digits of an Integer](https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer) | 🟢 Easy | Math | `O(log10 n)` | `O(1)` | [☕ Java](./1406-subtract-the-product-and-sum-of-digits-of-an-integer/subtract-the-product-and-sum-of-digits-of-an-integer.java) |
-| 11 | [Count Commas in Range II](https://leetcode.com/problems/count-commas-in-range-ii) | 🟠 Medium | Math | `O(log_1000 n)` | `O(1)` | [☕ Java](./4248-count-commas-in-range-ii/count-commas-in-range-ii.java) |
-
-</details>
-
-<details>
-<summary><b>📥 Uncategorized</b> &nbsp;—&nbsp; 101 problems &nbsp;(🟢 53 · 🟠 40 · 🔴 8)</summary>
-
-| # | Problem | Difficulty | Technique | Time | Space | Code |
-|:---:|---|---|---|---|---|:---:|
-| 1 | [Array Partition](https://leetcode.com/problems/array-partition) | 🟢 Easy | — | — | — | [☕ Java](./561-array-partition/array-partition.java) |
-| 2 | [Assign Cookies](https://leetcode.com/problems/assign-cookies) | 🟢 Easy | — | — | — | [☕ Java](./455-assign-cookies/assign-cookies.java) |
-| 3 | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare) | 🟢 Easy | — | — | — | [☕ Java](./874-backspace-string-compare/backspace-string-compare.java) |
-| 4 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree) | 🟢 Easy | — | — | — | [☕ Java](./110-balanced-binary-tree/balanced-binary-tree.java) |
-| 5 | [Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal) | 🟢 Easy | — | — | — | [☕ Java](./94-binary-tree-inorder-traversal/binary-tree-inorder-traversal.java) |
-| 6 | [Binary Tree Paths](https://leetcode.com/problems/binary-tree-paths) | 🟢 Easy | — | — | — | [☕ Java](./257-binary-tree-paths/binary-tree-paths.java) |
-| 7 | [Clear Digits](https://leetcode.com/problems/clear-digits) | 🟢 Easy | — | — | — | [☕ Java](./3447-clear-digits/clear-digits.java) |
-| 8 | [Convert Binary Number in a Linked List to Integer](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer) | 🟢 Easy | — | — | — | [☕ Java](./1411-convert-binary-number-in-a-linked-list-to-integer/convert-binary-number-in-a-linked-list-to-integer.java) |
-| 9 | [Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree) | 🟢 Easy | — | — | — | [☕ Java](./108-convert-sorted-array-to-binary-search-tree/convert-sorted-array-to-binary-search-tree.java) |
-| 10 | [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree) | 🟢 Easy | — | — | — | [☕ Java](./543-diameter-of-binary-tree/diameter-of-binary-tree.java) |
-| 11 | [Find Center of Star Graph](https://leetcode.com/problems/find-center-of-star-graph) | 🟢 Easy | — | — | — | [☕ Java](./1916-find-center-of-star-graph/find-center-of-star-graph.java) |
-| 12 | [Find if Path Exists in Graph](https://leetcode.com/problems/find-if-path-exists-in-graph) | 🟢 Easy | — | — | — | [☕ Java](./2121-find-if-path-exists-in-graph/find-if-path-exists-in-graph.java) |
-| 13 | [Find Mode in Binary Search Tree](https://leetcode.com/problems/find-mode-in-binary-search-tree) | 🟢 Easy | — | — | — | [☕ Java](./501-find-mode-in-binary-search-tree/find-mode-in-binary-search-tree.java) |
-| 14 | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index) | 🟢 Easy | — | — | — | [☕ Java](./724-find-pivot-index/find-pivot-index.java) |
-| 15 | [Find the Town Judge](https://leetcode.com/problems/find-the-town-judge) | 🟢 Easy | — | — | — | [☕ Java](./1039-find-the-town-judge/find-the-town-judge.java) |
-| 16 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string) | 🟢 Easy | — | — | — | [☕ Java](./387-first-unique-character-in-a-string/first-unique-character-in-a-string.java) |
-| 17 | [Flood Fill](https://leetcode.com/problems/flood-fill) | 🟢 Easy | — | — | — | [☕ Java](./733-flood-fill/flood-fill.java) |
-| 18 | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks) | 🟢 Easy | — | — | — | [☕ Java](./232-implement-queue-using-stacks/implement-queue-using-stacks.java) |
-| 19 | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues) | 🟢 Easy | — | — | — | [☕ Java](./225-implement-stack-using-queues/implement-stack-using-queues.java) |
-| 20 | [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays) | 🟢 Easy | — | — | — | [☕ Java](./349-intersection-of-two-arrays/intersection-of-two-arrays.java) |
-| 21 | [Intersection of Two Linked Lists](https://leetcode.com/problems/intersection-of-two-linked-lists) | 🟢 Easy | — | — | — | [☕ Java](./160-intersection-of-two-linked-lists/intersection-of-two-linked-lists.java) |
-| 22 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree) | 🟢 Easy | — | — | — | [☕ Java](./226-invert-binary-tree/invert-binary-tree.java) |
-| 23 | [Island Perimeter](https://leetcode.com/problems/island-perimeter) | 🟢 Easy | — | — | — | [☕ Java](./463-island-perimeter/island-perimeter.java) |
-| 24 | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings) | 🟢 Easy | — | — | — | [☕ Java](./205-isomorphic-strings/isomorphic-strings.java) |
-| 25 | [Length of Last Word](https://leetcode.com/problems/length-of-last-word) | 🟢 Easy | — | — | — | [☕ Java](./58-length-of-last-word/length-of-last-word.java) |
-| 26 | [Make The String Great](https://leetcode.com/problems/make-the-string-great) | 🟢 Easy | — | — | — | [☕ Java](./1666-make-the-string-great/make-the-string-great.java) |
-| 27 | [Max Consecutive Ones](https://leetcode.com/problems/max-consecutive-ones) | 🟢 Easy | — | — | — | [☕ Java](./485-max-consecutive-ones/max-consecutive-ones.java) |
-| 28 | [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree) | 🟢 Easy | — | — | — | [☕ Java](./104-maximum-depth-of-binary-tree/maximum-depth-of-binary-tree.java) |
-| 29 | [Maximum Nesting Depth of the Parentheses](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses) | 🟢 Easy | — | — | — | [☕ Java](./1737-maximum-nesting-depth-of-the-parentheses/maximum-nesting-depth-of-the-parentheses.java) |
-| 30 | [Merge Two Binary Trees](https://leetcode.com/problems/merge-two-binary-trees) | 🟢 Easy | — | — | — | [☕ Java](./617-merge-two-binary-trees/merge-two-binary-trees.java) |
-| 31 | [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists) | 🟢 Easy | — | — | — | [☕ Java](./21-merge-two-sorted-lists/merge-two-sorted-lists.java) |
-| 32 | [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list) | 🟢 Easy | — | — | — | [☕ Java](./908-middle-of-the-linked-list/middle-of-the-linked-list.java) |
-| 33 | [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree) | 🟢 Easy | — | — | — | [☕ Java](./111-minimum-depth-of-binary-tree/minimum-depth-of-binary-tree.java) |
-| 34 | [Move Zeroes](https://leetcode.com/problems/move-zeroes) | 🟢 Easy | — | — | — | [☕ Java](./283-move-zeroes/move-zeroes.java) |
-| 35 | [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i) | 🟢 Easy | — | — | — | [☕ Java](./496-next-greater-element-i/next-greater-element-i.java) |
-| 36 | [Number of Students Unable to Eat Lunch](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch) | 🟢 Easy | — | — | — | [☕ Java](./1802-number-of-students-unable-to-eat-lunch/number-of-students-unable-to-eat-lunch.java) |
-| 37 | [Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list) | 🟢 Easy | — | — | — | [☕ Java](./234-palindrome-linked-list/palindrome-linked-list.java) |
-| 38 | [Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii) | 🟢 Easy | — | — | — | [☕ Java](./119-pascals-triangle-ii/pascals-triangle-ii.java) |
-| 39 | [Path Sum](https://leetcode.com/problems/path-sum) | 🟢 Easy | — | — | — | [☕ Java](./112-path-sum/path-sum.java) |
-| 40 | [Perfect Number](https://leetcode.com/problems/perfect-number) | 🟢 Easy | — | — | — | [☕ Java](./507-perfect-number/perfect-number.java) |
-| 41 | [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable) | 🟢 Easy | — | — | — | [☕ Java](./303-range-sum-query-immutable/range-sum-query-immutable.java) |
-| 42 | [Rank Transform of an Array](https://leetcode.com/problems/rank-transform-of-an-array) | 🟢 Easy | — | — | — | [☕ Java](./1256-rank-transform-of-an-array/rank-transform-of-an-array.java) |
-| 43 | [Remove Duplicates from Sorted List](https://leetcode.com/problems/remove-duplicates-from-sorted-list) | 🟢 Easy | — | — | — | [☕ Java](./83-remove-duplicates-from-sorted-list/remove-duplicates-from-sorted-list.java) |
-| 44 | [Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements) | 🟢 Easy | — | — | — | [☕ Java](./203-remove-linked-list-elements/remove-linked-list-elements.java) |
-| 45 | [Remove Outermost Parentheses](https://leetcode.com/problems/remove-outermost-parentheses) | 🟢 Easy | — | — | — | [☕ Java](./1078-remove-outermost-parentheses/remove-outermost-parentheses.java) |
-| 46 | [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list) | 🟢 Easy | — | — | — | [☕ Java](./206-reverse-linked-list/reverse-linked-list.java) |
-| 47 | [Search in a Binary Search Tree](https://leetcode.com/problems/search-in-a-binary-search-tree) | 🟢 Easy | — | — | — | [☕ Java](./783-search-in-a-binary-search-tree/search-in-a-binary-search-tree.java) |
-| 48 | [Single Number](https://leetcode.com/problems/single-number) | 🟢 Easy | — | — | — | [☕ Java](./136-single-number/single-number.java) |
-| 49 | [Sort Array By Parity](https://leetcode.com/problems/sort-array-by-parity) | 🟢 Easy | — | — | — | [☕ Java](./941-sort-array-by-parity/sort-array-by-parity.java) |
-| 50 | [Sort Array By Parity II](https://leetcode.com/problems/sort-array-by-parity-ii) | 🟢 Easy | — | — | — | [☕ Java](./958-sort-array-by-parity-ii/sort-array-by-parity-ii.java) |
-| 51 | [Sum of Left Leaves](https://leetcode.com/problems/sum-of-left-leaves) | 🟢 Easy | — | — | — | [☕ Java](./404-sum-of-left-leaves/sum-of-left-leaves.java) |
-| 52 | [Symmetric Tree](https://leetcode.com/problems/symmetric-tree) | 🟢 Easy | — | — | — | [☕ Java](./101-symmetric-tree/symmetric-tree.java) |
-| 53 | [Third Maximum Number](https://leetcode.com/problems/third-maximum-number) | 🟢 Easy | — | — | — | [☕ Java](./414-third-maximum-number/third-maximum-number.java) |
-| 54 | [Asteroid Collision](https://leetcode.com/problems/asteroid-collision) | 🟠 Medium | — | — | — | [☕ Java](./735-asteroid-collision/asteroid-collision.java) |
-| 55 | [Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal) | 🟠 Medium | — | — | — | [☕ Java](./103-binary-tree-zigzag-level-order-traversal/binary-tree-zigzag-level-order-traversal.java) |
-| 56 | [Build an Array With Stack Operations](https://leetcode.com/problems/build-an-array-with-stack-operations) | 🟠 Medium | — | — | — | [☕ Java](./1552-build-an-array-with-stack-operations/build-an-array-with-stack-operations.java) |
-| 57 | [Construct Binary Tree from Inorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal) | 🟠 Medium | — | — | — | [☕ Java](./106-construct-binary-tree-from-inorder-and-postorder-traversal/construct-binary-tree-from-inorder-and-postorder-traversal.java) |
-| 58 | [Count Primes](https://leetcode.com/problems/count-primes) | 🟠 Medium | — | — | — | [☕ Java](./204-count-primes/count-primes.java) |
-| 59 | [Course Schedule](https://leetcode.com/problems/course-schedule) | 🟠 Medium | — | — | — | [☕ Java](./207-course-schedule/course-schedule.java) |
-| 60 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures) | 🟠 Medium | — | — | — | [☕ Java](./739-daily-temperatures/daily-temperatures.java) |
-| 61 | [Delete the Middle Node of a Linked List](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list) | 🟠 Medium | — | — | — | [☕ Java](./2216-delete-the-middle-node-of-a-linked-list/delete-the-middle-node-of-a-linked-list.java) |
-| 62 | [Dota2 Senate](https://leetcode.com/problems/dota2-senate) | 🟠 Medium | — | — | — | [☕ Java](./649-dota2-senate/dota2-senate.java) |
-| 63 | [Edit Distance](https://leetcode.com/problems/edit-distance) | 🟠 Medium | — | — | — | [☕ Java](./72-edit-distance/edit-distance.java) |
-| 64 | [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states) | 🟠 Medium | — | — | — | [☕ Java](./820-find-eventual-safe-states/find-eventual-safe-states.java) |
-| 65 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array) | 🟠 Medium | — | — | — | [☕ Java](./153-find-minimum-in-rotated-sorted-array/find-minimum-in-rotated-sorted-array.java) |
-| 66 | [Find the Minimum and Maximum Number of Nodes Between Critical Points](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points) | 🟠 Medium | — | — | — | [☕ Java](./2182-find-the-minimum-and-maximum-number-of-nodes-between-critical-points/find-the-minimum-and-maximum-number-of-nodes-between-critical-points.java) |
-| 67 | [Generate Parentheses](https://leetcode.com/problems/generate-parentheses) | 🟠 Medium | — | — | — | [☕ Java](./22-generate-parentheses/generate-parentheses.java) |
-| 68 | [Insert Greatest Common Divisors in Linked List](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list) | 🟠 Medium | — | — | — | [☕ Java](./2903-insert-greatest-common-divisors-in-linked-list/insert-greatest-common-divisors-in-linked-list.java) |
-| 69 | [Is Graph Bipartite?](https://leetcode.com/problems/is-graph-bipartite) | 🟠 Medium | — | — | — | [☕ Java](./801-is-graph-bipartite/is-graph-bipartite.java) |
-| 70 | [Jump Game III](https://leetcode.com/problems/jump-game-iii) | 🟠 Medium | — | — | — | [☕ Java](./1428-jump-game-iii/jump-game-iii.java) |
-| 71 | [Longest ZigZag Path in a Binary Tree](https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree) | 🟠 Medium | — | — | — | [☕ Java](./1474-longest-zigzag-path-in-a-binary-tree/longest-zigzag-path-in-a-binary-tree.java) |
-| 72 | [LRU Cache](https://leetcode.com/problems/lru-cache) | 🟠 Medium | — | — | — | [☕ Java](./146-lru-cache/lru-cache.java) |
-| 73 | [Merge Intervals](https://leetcode.com/problems/merge-intervals) | 🟠 Medium | — | — | — | [☕ Java](./56-merge-intervals/merge-intervals.java) |
-| 74 | [Merge Nodes in Between Zeros](https://leetcode.com/problems/merge-nodes-in-between-zeros) | 🟠 Medium | — | — | — | [☕ Java](./2299-merge-nodes-in-between-zeros/merge-nodes-in-between-zeros.java) |
-| 75 | [Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points) | 🟠 Medium | — | — | — | [☕ Java](./1706-min-cost-to-connect-all-points/min-cost-to-connect-all-points.java) |
-| 76 | [Minimum Number of Vertices to Reach All Nodes](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes) | 🟠 Medium | — | — | — | [☕ Java](./1661-minimum-number-of-vertices-to-reach-all-nodes/minimum-number-of-vertices-to-reach-all-nodes.java) |
-| 77 | [Minimum Score of a Path Between Two Cities](https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities) | 🟠 Medium | — | — | — | [☕ Java](./2582-minimum-score-of-a-path-between-two-cities/minimum-score-of-a-path-between-two-cities.java) |
-| 78 | [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii) | 🟠 Medium | — | — | — | [☕ Java](./503-next-greater-element-ii/next-greater-element-ii.java) |
-| 79 | [Number of Enclaves](https://leetcode.com/problems/number-of-enclaves) | 🟠 Medium | — | — | — | [☕ Java](./1073-number-of-enclaves/number-of-enclaves.java) |
-| 80 | [Path Sum III](https://leetcode.com/problems/path-sum-iii) | 🟠 Medium | — | — | — | [☕ Java](./437-path-sum-iii/path-sum-iii.java) |
-| 81 | [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters) | 🟠 Medium | — | — | — | [☕ Java](./316-remove-duplicate-letters/remove-duplicate-letters.java) |
-| 82 | [Remove Duplicates from Sorted List II](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii) | 🟠 Medium | — | — | — | [☕ Java](./82-remove-duplicates-from-sorted-list-ii/remove-duplicates-from-sorted-list-ii.java) |
-| 83 | [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list) | 🟠 Medium | — | — | — | [☕ Java](./19-remove-nth-node-from-end-of-list/remove-nth-node-from-end-of-list.java) |
-| 84 | [Removing Stars From a String](https://leetcode.com/problems/removing-stars-from-a-string) | 🟠 Medium | — | — | — | [☕ Java](./2470-removing-stars-from-a-string/removing-stars-from-a-string.java) |
-| 85 | [Reorder List](https://leetcode.com/problems/reorder-list) | 🟠 Medium | — | — | — | [☕ Java](./143-reorder-list/reorder-list.java) |
-| 86 | [Reorder Routes to Make All Paths Lead to the City Zero](https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero) | 🟠 Medium | — | — | — | [☕ Java](./1576-reorder-routes-to-make-all-paths-lead-to-the-city-zero/reorder-routes-to-make-all-paths-lead-to-the-city-zero.java) |
-| 87 | [Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order) | 🟠 Medium | — | — | — | [☕ Java](./987-reveal-cards-in-increasing-order/reveal-cards-in-increasing-order.java) |
-| 88 | [Reverse Integer](https://leetcode.com/problems/reverse-integer) | 🟠 Medium | — | — | — | [☕ Java](./7-reverse-integer/reverse-integer.java) |
-| 89 | [Rotate Array](https://leetcode.com/problems/rotate-array) | 🟠 Medium | — | — | — | [☕ Java](./189-rotate-array/rotate-array.java) |
-| 90 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges) | 🟠 Medium | — | — | — | [☕ Java](./1036-rotting-oranges/rotting-oranges.java) |
-| 91 | [Simplify Path](https://leetcode.com/problems/simplify-path) | 🟠 Medium | — | — | — | [☕ Java](./71-simplify-path/simplify-path.java) |
-| 92 | [Sort Colors](https://leetcode.com/problems/sort-colors) | 🟠 Medium | — | — | — | [☕ Java](./75-sort-colors/sort-colors.java) |
-| 93 | [Swapping Nodes in a Linked List](https://leetcode.com/problems/swapping-nodes-in-a-linked-list) | 🟠 Medium | — | — | — | [☕ Java](./528-swapping-nodes-in-a-linked-list/swapping-nodes-in-a-linked-list.java) |
-| 94 | [Basic Calculator](https://leetcode.com/problems/basic-calculator) | 🔴 Hard | — | — | — | [☕ Java](./224-basic-calculator/basic-calculator.java) |
-| 95 | [Binary Tree Cameras](https://leetcode.com/problems/binary-tree-cameras) | 🔴 Hard | — | — | — | [☕ Java](./1008-binary-tree-cameras/binary-tree-cameras.java) |
-| 96 | [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum) | 🔴 Hard | — | — | — | [☕ Java](./327-count-of-range-sum/count-of-range-sum.java) |
-| 97 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows) | 🔴 Hard | — | — | — | [☕ Java](./1550-find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows.java) |
-| 98 | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists) | 🔴 Hard | — | — | — | [☕ Java](./23-merge-k-sorted-lists/merge-k-sorted-lists.java) |
-| 99 | [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree) | 🔴 Hard | — | — | — | [☕ Java](./297-serialize-and-deserialize-binary-tree/serialize-and-deserialize-binary-tree.java) |
-| 100 | [Swim in Rising Water](https://leetcode.com/problems/swim-in-rising-water) | 🔴 Hard | — | — | — | [☕ Java](./794-swim-in-rising-water/swim-in-rising-water.java) |
-| 101 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water) | 🔴 Hard | — | — | — | [☕ Java](./42-trapping-rain-water/trapping-rain-water.java) |
+| 8 | [Pascal's Triangle II](https://leetcode.com/problems/pascals-triangle-ii) | 🟢 Easy | Math (combinatorics) | `O(n)` | `O(1)` | [☕ Java](./119-pascals-triangle-ii/pascals-triangle-ii.java) |
+| 9 | [Perfect Number](https://leetcode.com/problems/perfect-number) | 🟢 Easy | Math | `O(sqrt(n))` | `O(1)` | [☕ Java](./507-perfect-number/perfect-number.java) |
+| 10 | [Plus One](https://leetcode.com/problems/plus-one) | 🟢 Easy | Math / Array Simulation | `O(n)` | `O(1)` | [☕ Java](./66-plus-one/plus-one.java) |
+| 11 | [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap) | 🟢 Easy | Math / Geometry | `O(1)` | `O(1)` | [☕ Java](./866-rectangle-overlap/rectangle-overlap.java) |
+| 12 | [Single Number](https://leetcode.com/problems/single-number) | 🟢 Easy | Bit Manipulation | `O(n)` | `O(1)` | [☕ Java](./136-single-number/single-number.java) |
+| 13 | [Subtract the Product and Sum of Digits of an Integer](https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer) | 🟢 Easy | Math | `O(log10 n)` | `O(1)` | [☕ Java](./1406-subtract-the-product-and-sum-of-digits-of-an-integer/subtract-the-product-and-sum-of-digits-of-an-integer.java) |
+| 14 | [Count Commas in Range II](https://leetcode.com/problems/count-commas-in-range-ii) | 🟠 Medium | Math | `O(log_1000 n)` | `O(1)` | [☕ Java](./4248-count-commas-in-range-ii/count-commas-in-range-ii.java) |
+| 15 | [Count Primes](https://leetcode.com/problems/count-primes) | 🟠 Medium | Math (Sieve of Eratosthenes) | `O(n log log n)` | `O(n)` | [☕ Java](./204-count-primes/count-primes.java) |
+| 16 | [Reverse Integer](https://leetcode.com/problems/reverse-integer) | 🟠 Medium | Math | `O(log x)` | `O(1)` | [☕ Java](./7-reverse-integer/reverse-integer.java) |
 
 </details>
 

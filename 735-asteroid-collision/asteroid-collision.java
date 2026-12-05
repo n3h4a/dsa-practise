@@ -1,3 +1,12 @@
+/*
+ * Asteroid Collision
+ * Pattern : Stack
+ * Approach: Push asteroids onto a stack; a left-moving one destroys smaller
+ *           right-movers on top until it is destroyed, ties, or nothing is
+ *           left to hit.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 class Solution {
     public int[] asteroidCollision(int[] asteroids) {
         Deque<Integer> stack = new ArrayDeque<>();

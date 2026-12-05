@@ -1,3 +1,11 @@
+/*
+ * Daily Temperatures
+ * Pattern : Monotonic Stack
+ * Approach: Keep a stack of indices with decreasing temperatures; a warmer day
+ *           pops every colder day and fills in how long each waited.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 class Solution {
     public int[] dailyTemperatures(int[] temperatures) {
         int n = temperatures.length;

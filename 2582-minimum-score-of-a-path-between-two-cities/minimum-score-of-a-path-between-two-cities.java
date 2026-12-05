@@ -1,3 +1,12 @@
+/*
+ * Minimum Score of a Path Between Two Cities
+ * Pattern : Union-Find
+ * Approach: Paths may revisit roads, so the answer is the lightest road
+ *           anywhere in city 1's connected component. Union all roads, then
+ *           scan roads in that component.
+ * Time    : O(E * α(n))
+ * Space   : O(n)
+ */
 class Solution {
     private int[] parent;
 

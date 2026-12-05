@@ -1,3 +1,10 @@
+/*
+ * Invert Binary Tree
+ * Pattern : Tree DFS
+ * Approach: Recursively invert both subtrees and swap them.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

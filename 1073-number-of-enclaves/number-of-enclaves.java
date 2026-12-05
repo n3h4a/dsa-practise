@@ -1,3 +1,11 @@
+/*
+ * Number of Enclaves
+ * Pattern : Graph BFS
+ * Approach: Flood-fill from every land cell on the border and sink it; land
+ *           that is left cannot reach the edge, so count it.
+ * Time    : O(m*n)
+ * Space   : O(m*n)
+ */
 class Solution {
     public int numEnclaves(int[][] grid) {
         int m = grid.length, n = grid[0].length;

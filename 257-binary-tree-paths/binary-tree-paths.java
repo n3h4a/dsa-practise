@@ -1,3 +1,10 @@
+/*
+ * Binary Tree Paths
+ * Pattern : Tree DFS
+ * Approach: DFS carrying the path string so far and record it at each leaf.
+ * Time    : O(n * h)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

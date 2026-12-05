@@ -1,3 +1,11 @@
+/*
+ * Merge Two Sorted Lists
+ * Pattern : Linked List
+ * Approach: Splice the smaller head onto a tail pointer from a dummy node,
+ *           then attach whichever list is left.
+ * Time    : O(m + n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

@@ -1,3 +1,12 @@
+/*
+ * Island Perimeter
+ * Pattern : Matrix
+ * Approach: Every land cell adds 4 edges; each pair of adjacent land cells
+ *           shares an edge, so subtract 2 for each neighbour above or to the
+ *           left.
+ * Time    : O(m*n)
+ * Space   : O(1)
+ */
 class Solution {
     public int islandPerimeter(int[][] grid) {
         int perimeter = 0;

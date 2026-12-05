@@ -1,3 +1,12 @@
+/*
+ * Dota2 Senate
+ * Pattern : Greedy (Queue simulation)
+ * Approach: Keep a queue of indices for each party. The earlier senator bans
+ *           the other and goes back in the queue with index + n for the next
+ *           round.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 class Solution {
     public String predictPartyVictory(String senate) {
         int n = senate.length();

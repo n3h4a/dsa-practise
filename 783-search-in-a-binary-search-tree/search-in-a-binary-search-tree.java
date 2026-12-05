@@ -1,3 +1,11 @@
+/*
+ * Search in a Binary Search Tree
+ * Pattern : Binary Search Tree
+ * Approach: Walk down from the root, going left or right by comparing with the
+ *           target.
+ * Time    : O(h)
+ * Space   : O(1)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

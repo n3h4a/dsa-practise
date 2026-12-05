@@ -1,3 +1,11 @@
+/*
+ * Find the Kth Smallest Sum of a Matrix With Sorted Rows
+ * Pattern : Heap / Pruning
+ * Approach: Add rows one at a time, combining the current sums with the row's
+ *           values and keeping only the k smallest after each row.
+ * Time    : O(m * k * n log(k*n))
+ * Space   : O(k * n)
+ */
 class Solution {
     public int kthSmallest(int[][] mat, int k) {
         // keep only the k smallest sums after adding each row

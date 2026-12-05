@@ -1,3 +1,11 @@
+/*
+ * Rotting Oranges
+ * Pattern : Graph BFS (multi-source)
+ * Approach: Start a BFS from every rotten orange at once; each BFS level is
+ *           one minute. Count fresh oranges and return -1 if any remain.
+ * Time    : O(m*n)
+ * Space   : O(m*n)
+ */
 class Solution {
     public int orangesRotting(int[][] grid) {
         int m = grid.length, n = grid[0].length, fresh = 0;

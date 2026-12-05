@@ -1,3 +1,12 @@
+/*
+ * Basic Calculator
+ * Pattern : Stack
+ * Approach: Scan once keeping a running result and sign. On '(' push the outer
+ *           result and sign; on ')' combine the inner result with what was
+ *           pushed.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 class Solution {
     public int calculate(String s) {
         Deque<Integer> stack = new ArrayDeque<>();

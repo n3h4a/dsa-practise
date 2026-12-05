@@ -1,3 +1,11 @@
+/*
+ * Balanced Binary Tree
+ * Pattern : Tree DFS
+ * Approach: Post-order DFS returns the subtree height, or -1 as soon as any
+ *           subtree is unbalanced, so each node is visited once.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

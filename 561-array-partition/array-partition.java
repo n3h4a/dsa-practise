@@ -1,3 +1,11 @@
+/*
+ * Array Partition
+ * Pattern : Greedy (Sorting)
+ * Approach: After sorting, pairing neighbours wastes the least; the answer is
+ *           the sum of every other element.
+ * Time    : O(n log n)
+ * Space   : O(1) extra
+ */
 class Solution {
     public int arrayPairSum(int[] nums) {
         Arrays.sort(nums);

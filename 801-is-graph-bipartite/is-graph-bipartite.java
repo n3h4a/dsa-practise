@@ -1,3 +1,12 @@
+/*
+ * Is Graph Bipartite?
+ * Pattern : Graph BFS (two-colouring)
+ * Approach: BFS each component, giving neighbours the opposite colour; an edge
+ *           between two nodes of the same colour means the graph is not
+ *           bipartite.
+ * Time    : O(V + E)
+ * Space   : O(V)
+ */
 class Solution {
     public boolean isBipartite(int[][] graph) {
         int n = graph.length;

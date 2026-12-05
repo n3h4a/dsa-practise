@@ -1,3 +1,11 @@
+/*
+ * Jump Game III
+ * Pattern : Graph BFS
+ * Approach: Treat each index as a node with edges to i + arr[i] and i -
+ *           arr[i]; BFS from start until an index with value 0 is found.
+ * Time    : O(n)
+ * Space   : O(n)
+ */
 class Solution {
     public boolean canReach(int[] arr, int start) {
         int n = arr.length;

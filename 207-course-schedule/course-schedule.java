@@ -1,3 +1,11 @@
+/*
+ * Course Schedule
+ * Pattern : Graph (Topological Sort)
+ * Approach: Kahn's algorithm: repeatedly take courses with no remaining
+ *           prerequisites. If every course is taken there is no cycle.
+ * Time    : O(V + E)
+ * Space   : O(V + E)
+ */
 class Solution {
     public boolean canFinish(int numCourses, int[][] prerequisites) {
         List<List<Integer>> adj = new ArrayList<>();

@@ -1,3 +1,11 @@
+/*
+ * Remove Duplicates from Sorted List
+ * Pattern : Linked List
+ * Approach: Since the list is sorted, duplicates are adjacent; unlink the next
+ *           node while it equals the current one.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

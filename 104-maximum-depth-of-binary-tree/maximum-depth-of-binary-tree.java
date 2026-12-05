@@ -1,3 +1,10 @@
+/*
+ * Maximum Depth of Binary Tree
+ * Pattern : Tree DFS
+ * Approach: Depth is 1 plus the larger depth of the two subtrees.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

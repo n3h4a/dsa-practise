@@ -1,3 +1,11 @@
+/*
+ * Merge Intervals
+ * Pattern : Intervals (Sorting)
+ * Approach: Sort by start; extend the last merged interval when the next one
+ *           overlaps it, otherwise start a new one.
+ * Time    : O(n log n)
+ * Space   : O(n)
+ */
 class Solution {
     public int[][] merge(int[][] intervals) {
         Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));

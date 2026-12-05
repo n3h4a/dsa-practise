@@ -1,3 +1,11 @@
+/*
+ * Merge k Sorted Lists
+ * Pattern : Heap
+ * Approach: Keep the current head of each list in a min-heap; repeatedly take
+ *           the smallest and push its successor.
+ * Time    : O(N log k)
+ * Space   : O(k)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

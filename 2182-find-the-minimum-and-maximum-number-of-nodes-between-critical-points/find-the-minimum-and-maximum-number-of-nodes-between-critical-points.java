@@ -1,3 +1,12 @@
+/*
+ * Find the Minimum and Maximum Number of Nodes Between Critical Points
+ * Pattern : Linked List
+ * Approach: One pass comparing each node with its neighbours; track the first
+ *           and last critical positions and the smallest gap between
+ *           consecutive ones.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

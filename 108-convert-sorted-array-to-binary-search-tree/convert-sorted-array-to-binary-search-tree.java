@@ -1,3 +1,11 @@
+/*
+ * Convert Sorted Array to Binary Search Tree
+ * Pattern : Binary Search Tree
+ * Approach: Recursively pick the middle element as the root so both halves
+ *           have equal size, which keeps the tree height-balanced.
+ * Time    : O(n)
+ * Space   : O(log n)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

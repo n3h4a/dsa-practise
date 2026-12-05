@@ -1,3 +1,12 @@
+/*
+ * Swim in Rising Water
+ * Pattern : Heap (Dijkstra variant)
+ * Approach: Dijkstra where a path's cost is the highest elevation on it:
+ *           always expand the reachable cell with the lowest such cost until
+ *           the corner is reached.
+ * Time    : O(n^2 log n)
+ * Space   : O(n^2)
+ */
 class Solution {
     public int swimInWater(int[][] grid) {
         int n = grid.length;

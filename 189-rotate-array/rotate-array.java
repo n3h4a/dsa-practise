@@ -1,3 +1,11 @@
+/*
+ * Rotate Array
+ * Pattern : Array (reversal)
+ * Approach: Reverse the whole array, then reverse the first k and the
+ *           remaining n - k elements; this rotates in place.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 class Solution {
     public void rotate(int[] nums, int k) {
         int n = nums.length;

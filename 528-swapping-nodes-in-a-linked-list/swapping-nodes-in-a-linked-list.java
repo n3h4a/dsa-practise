@@ -1,3 +1,12 @@
+/*
+ * Swapping Nodes in a Linked List
+ * Pattern : Linked List + Two Pointers
+ * Approach: Walk k - 1 steps to find the k-th node from the start; a second
+ *           pointer that starts with it k nodes behind ends on the k-th node
+ *           from the end. Swap the values.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

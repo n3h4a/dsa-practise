@@ -1,3 +1,12 @@
+/*
+ * Path Sum III
+ * Pattern : Tree DFS + Prefix Sum
+ * Approach: DFS keeping a map of prefix sums on the current root-to-node path.
+ *           A path ending here sums to target when sum - target was an earlier
+ *           prefix; remove the prefix when backtracking.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

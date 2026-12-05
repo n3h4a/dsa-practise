@@ -1,3 +1,11 @@
+/*
+ * Reorder List
+ * Pattern : Linked List + Fast & Slow Pointers
+ * Approach: Find the middle with slow/fast pointers, reverse the second half
+ *           in place, then interleave the two halves.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

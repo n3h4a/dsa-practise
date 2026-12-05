@@ -1,3 +1,11 @@
+/*
+ * Sort Array By Parity II
+ * Pattern : Two Pointers
+ * Approach: Scan even indices; when one holds an odd number, advance an odd-
+ *           index pointer to an even number and swap them.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 class Solution {
     public int[] sortArrayByParityII(int[] nums) {
         int odd = 1;

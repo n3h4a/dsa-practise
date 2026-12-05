@@ -1,3 +1,11 @@
+/*
+ * Intersection of Two Arrays
+ * Pattern : Hashing
+ * Approach: Put nums1 in a set and collect the values of nums2 found in it
+ *           into a result set.
+ * Time    : O(m + n)
+ * Space   : O(m)
+ */
 class Solution {
     public int[] intersection(int[] nums1, int[] nums2) {
         Set<Integer> set1 = new HashSet<>(), common = new HashSet<>();

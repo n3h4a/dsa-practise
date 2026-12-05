@@ -1,3 +1,12 @@
+/*
+ * Binary Tree Zigzag Level Order Traversal
+ * Pattern : Tree BFS
+ * Approach: Level-order traversal with a queue; each level is collected into a
+ *           deque, adding at the back or the front depending on the direction,
+ *           which flips every level.
+ * Time    : O(n)
+ * Space   : O(w)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

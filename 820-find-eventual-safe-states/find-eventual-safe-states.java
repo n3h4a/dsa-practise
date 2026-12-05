@@ -1,3 +1,11 @@
+/*
+ * Find Eventual Safe States
+ * Pattern : Graph (Topological Sort)
+ * Approach: Reverse the edges and run Kahn's algorithm from terminal nodes: a
+ *           node becomes safe once all its outgoing edges lead to safe nodes.
+ * Time    : O(V + E)
+ * Space   : O(V + E)
+ */
 class Solution {
     public List<Integer> eventualSafeNodes(int[][] graph) {
         int n = graph.length;

@@ -1,3 +1,11 @@
+/*
+ * Insert Greatest Common Divisors in Linked List
+ * Pattern : Linked List + Math
+ * Approach: Between every pair of adjacent nodes insert a node holding their
+ *           GCD (Euclid's algorithm).
+ * Time    : O(n log M)
+ * Space   : O(1) extra
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

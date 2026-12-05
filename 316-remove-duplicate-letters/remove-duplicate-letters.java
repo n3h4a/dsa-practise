@@ -1,3 +1,12 @@
+/*
+ * Remove Duplicate Letters
+ * Pattern : Monotonic Stack
+ * Approach: Keep a stack of chosen letters; pop a larger letter while it
+ *           appears again later, so the result is the smallest in
+ *           lexicographic order. Skip letters already used.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 class Solution {
     public String removeDuplicateLetters(String s) {
         int[] last = new int[26];

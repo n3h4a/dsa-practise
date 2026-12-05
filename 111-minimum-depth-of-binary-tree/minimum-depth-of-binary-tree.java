@@ -1,3 +1,11 @@
+/*
+ * Minimum Depth of Binary Tree
+ * Pattern : Tree BFS
+ * Approach: BFS level by level; the first leaf reached is the shallowest one,
+ *           so stop there.
+ * Time    : O(n)
+ * Space   : O(w)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

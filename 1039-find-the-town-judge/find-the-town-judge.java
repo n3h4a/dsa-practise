@@ -1,3 +1,11 @@
+/*
+ * Find the Town Judge
+ * Pattern : Graph (in/out degree)
+ * Approach: Score each person as trusted-by minus trusts; the judge is the one
+ *           whose score is exactly n - 1.
+ * Time    : O(n + t)
+ * Space   : O(n)
+ */
 class Solution {
     public int findJudge(int n, int[][] trust) {
         int[] score = new int[n + 1];  // trusted-by count minus trusts count

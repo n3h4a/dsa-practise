@@ -1,3 +1,11 @@
+/*
+ * Path Sum
+ * Pattern : Tree DFS
+ * Approach: Subtract each node's value from the target on the way down; a leaf
+ *           with remaining sum 0 is a valid path.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

@@ -1,3 +1,12 @@
+/*
+ * Count of Range Sum
+ * Pattern : Divide & Conquer (Merge Sort)
+ * Approach: Count pairs of prefix sums with lower <= pre[j] - pre[i] <= upper.
+ *           While merge-sorting the prefix sums, both halves are sorted, so
+ *           two moving pointers count the valid j for each i.
+ * Time    : O(n log n)
+ * Space   : O(n)
+ */
 class Solution {
     private int lower, upper;
     private long[] tmp;

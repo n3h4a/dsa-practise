@@ -1,3 +1,11 @@
+/*
+ * Find if Path Exists in Graph
+ * Pattern : Union-Find
+ * Approach: Union the endpoints of every edge (with path halving); a path
+ *           exists if source and destination share a root.
+ * Time    : O(E * α(n))
+ * Space   : O(n)
+ */
 class Solution {
     private int[] parent;
 

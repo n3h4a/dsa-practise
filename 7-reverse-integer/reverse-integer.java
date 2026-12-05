@@ -1,3 +1,11 @@
+/*
+ * Reverse Integer
+ * Pattern : Math
+ * Approach: Pop digits with % 10 and push them onto the result, checking for
+ *           32-bit overflow before each multiply.
+ * Time    : O(log x)
+ * Space   : O(1)
+ */
 class Solution {
     public int reverse(int x) {
     int rev = 0;

@@ -1,3 +1,11 @@
+/*
+ * Palindrome Linked List
+ * Pattern : Linked List + Fast & Slow Pointers
+ * Approach: Find the middle with slow/fast pointers, reverse the second half
+ *           and compare it with the first half.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 /**
  * Definition for singly-linked list.
  * public class ListNode {

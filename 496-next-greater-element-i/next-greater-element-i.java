@@ -1,3 +1,12 @@
+/*
+ * Next Greater Element I
+ * Pattern : Monotonic Stack
+ * Approach: Scan nums2 with a decreasing stack; when a larger value arrives it
+ *           is the next greater element of everything it pops. Store results
+ *           in a map for nums1.
+ * Time    : O(m + n)
+ * Space   : O(n)
+ */
 class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
         Map<Integer, Integer> next = new HashMap<>();

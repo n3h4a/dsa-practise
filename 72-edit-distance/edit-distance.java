@@ -1,3 +1,12 @@
+/*
+ * Edit Distance
+ * Pattern : Dynamic Programming
+ * Approach: dp[i][j] is the edit distance between the first i and j
+ *           characters: copy the diagonal on a match, otherwise 1 +
+ *           min(replace, delete, insert). Two rolling rows keep memory linear.
+ * Time    : O(m*n)
+ * Space   : O(n)
+ */
 class Solution {
     public int minDistance(String word1, String word2) {
         int m = word1.length(), n = word2.length();

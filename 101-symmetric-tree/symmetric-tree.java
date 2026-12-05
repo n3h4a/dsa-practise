@@ -1,3 +1,11 @@
+/*
+ * Symmetric Tree
+ * Pattern : Tree DFS
+ * Approach: Compare the left and right subtrees as mirror images: values
+ *           match, outer children mirror and inner children mirror.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

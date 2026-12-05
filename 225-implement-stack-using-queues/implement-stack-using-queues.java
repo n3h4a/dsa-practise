@@ -1,3 +1,11 @@
+/*
+ * Implement Stack using Queues
+ * Pattern : Design (Queue)
+ * Approach: After each push, rotate the queue so the new element is at the
+ *           front; pop and top then read the front.
+ * Time    : push O(n), others O(1)
+ * Space   : O(n)
+ */
 class MyStack {
     private final Queue<Integer> q = new ArrayDeque<>();
 

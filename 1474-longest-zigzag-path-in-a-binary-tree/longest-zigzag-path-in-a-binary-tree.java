@@ -1,3 +1,12 @@
+/*
+ * Longest ZigZag Path in a Binary Tree
+ * Pattern : Tree DFS
+ * Approach: Iterative DFS carrying two lengths per node: the zigzag ending
+ *           here with a left step and with a right step. Going left extends
+ *           the previous right-step length, and vice versa.
+ * Time    : O(n)
+ * Space   : O(h)
+ */
 /**
  * Definition for a binary tree node.
  * public class TreeNode {

@@ -1,3 +1,11 @@
+/*
+ * Find Pivot Index
+ * Pattern : Prefix Sum
+ * Approach: With the total sum known, the right sum at i is total - left -
+ *           nums[i]; return the first index where the two sides are equal.
+ * Time    : O(n)
+ * Space   : O(1)
+ */
 class Solution {
     public int pivotIndex(int[] nums) {
         int n = nums.length;
